@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true" style="opacity: 1;">
+  <style>
+    .cv-beam {
+      fill:none;
+      stroke:#72ffea;
+      stroke-width:3.5;
+      stroke-linecap:round;
+      stroke-dasharray:9 1091;
+      animation:cv-travel 10s linear infinite;
+      filter:drop-shadow(0 0 6px #2dd4bf);
+    }
+    .cv-beam.cv-slow {animation-duration:14s;animation-delay:-4s}
+    .cv-beam.cv-mid {animation-duration:12s;animation-delay:-8s}
+    .cv-beam.cv-fast {animation-duration:9s;animation-delay:-2s}
+    .cv-beam.cv-rev {animation-direction:reverse;animation-delay:-5s}
+    @keyframes cv-travel { to {stroke-dashoffset:-1100} }
+    @media (prefers-reduced-motion:reduce) { .cv-beam {animation:none} }
+    @media (max-width:650px) { .cv-etch {opacity:.5} }
+  </style>
+  <defs>
+    <pattern id="cv-dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="13" cy="13" r="1.05" fill="#64efdc" opacity=".21"/>
+    </pattern>
+    <radialGradient id="cv-glow">
+      <stop stop-color="#16cbb3" stop-opacity=".11"/>
+      <stop offset="1" stop-color="#16cbb3" stop-opacity="0"/>
+    </radialGradient>
+    <g id="cv-port">
+      <circle r="7" fill="#09292b" stroke="#36c9b5" stroke-width="1.5"/>
+      <circle r="2.8" fill="#64efdc"/>
+    </g>
+    <g id="cv-traces">
+      <ellipse cx="260" cy="398" rx="285" ry="290" fill="url(#cv-glow)"/>
+      <g fill="none" stroke="#2dd4bf" stroke-width="1.45" stroke-linejoin="round">
+        <g opacity=".18">
+          <path d="M-8 62H89L166 139H252L335 222H611 M-8 83H81L158 160H244L326 242H618"/>
+          <path d="M172 -8V51L217 96H314L393 175H692 M301 -7V44L348 91H457"/>
+          <path d="M401 -6V12L453 64H607L682 139 M426 -5L472 41H617L658 82"/>
+          <path d="M-6 277H59L123 341H239L294 396H658 M-6 298H51L115 362H230L285 417H600"/>
+          <path d="M-5 501H125L169 457H271 M-6 538H139L198 479H245L309 543H619"/>
+          <path d="M-8 715H46L134 627H251L314 564H565 M-9 734H55L144 645H260L321 584H633"/>
+          <path d="M178 810V740L240 678H295L373 600H565 M370 810V749L423 696H647"/>
+        </g>
+        <g opacity=".47">
+          <path id="cv-a" d="M-15 197H144L202 255H280L351 326H579"/>
+          <path id="cv-b" d="M-20 398H116L145 427H207L266 486H574"/>
+          <path id="cv-c" d="M-18 601H89L182 508H220L283 571H296L345 522H576"/>
+          <path id="cv-d" d="M271 818V735L326 680V653L378 601H612"/>
+          <path d="M-5 221H134L191 278H259 M-8 244H124L180 300H252L326 374H550"/>
+          <path d="M-6 418H100L133 451 M-8 628H96L192 532 M69 806V757L151 675H206"/>
+          <path d="M99 -5V57L153 111 M360 -10V42L402 84H492 M210 803V746"/>
+        </g>
+      </g>
+      <g opacity=".72">
+        <use href="#cv-port" x="153" y="111"/><use href="#cv-port" x="259" y="278"/>
+        <use href="#cv-port" x="133" y="451"/><use href="#cv-port" x="192" y="532"/>
+        <use href="#cv-port" x="206" y="675"/><use href="#cv-port" x="210" y="746"/>
+      </g>
+      <g fill="#53dbc6" opacity=".65">
+        <circle cx="144" cy="197" r="3"/><circle cx="239" cy="341" r="3"/>
+        <circle cx="89" cy="601" r="3"/><circle cx="326" cy="653" r="3"/>
+        <circle cx="252" cy="139" r="3"/><circle cx="271" cy="457" r="3"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="1440" height="800" fill="url(#cv-dots)"/>
+  <g class="cv-etch">
+    <use href="#cv-traces"/>
+    <use href="#cv-traces" transform="rotate(180 720 400)"/>
+    <use class="cv-beam cv-fast" href="#cv-a"/>
+    <use class="cv-beam cv-slow" href="#cv-c"/>
+    <use class="cv-beam cv-rev" href="#cv-b"/>
+    <g transform="rotate(180 720 400)">
+      <use class="cv-beam cv-mid" href="#cv-d"/>
+      <use class="cv-beam cv-fast cv-rev" href="#cv-c"/>
+      <use class="cv-beam cv-slow" href="#cv-b"/>
+      <use class="cv-beam" href="#cv-a"/>
+    </g>
+  </g>
+</svg>

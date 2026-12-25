@@ -1,25 +1,21 @@
-# Java build files
-*.class
+# Maven build files
 target/
+*.war
+*.class
 
 # IDE configurations
 .vscode/
 .idea/
 .settings/
-.classpath
-.project
 
 # Sensitive information
 .env
 *.key
 *.pem
 *.jks
-*.p12
 db.properties
 
-# Uploaded files
+# Application data
 uploads/
 downloads/
-
-# Logs
 *.log
