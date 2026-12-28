@@ -26,13 +26,14 @@
         <h1>Cipher<span>Vault</span></h1>
 
         <p class="tagline">
-            Your files. Your privacy.<br>
-            Your control. Our Safety.
+    Your files. Your privacy.<br>
+    <span class="highlight">Our responsibility.</span>
+
         </p>
 
         <p class="description">
             Securely store and manage your personal files
-            in one private space.
+            at one private space.
         </p>
 
         <div class="actions">
@@ -42,7 +43,7 @@
                 Login
             </a>
 
-            <a href="${pageContext.request.contextPath}/register.jsp"
+            <a href="${pageContext.request.contextPath}/register"
                class="btn btn-register">
                 Register
             </a>

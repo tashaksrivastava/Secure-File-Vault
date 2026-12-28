@@ -163,12 +163,47 @@ h1 span {
 
 
 
-.tagline {
-    font-size: 1rem;
-    font-weight: 700;
-    line-height: 1.8;
+..tagline {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #F0FDFA;
+    line-height: 1.9;
+    text-align: center;
+    letter-spacing: 0.5px;
+    margin: 20px 0;
+}
 
-    color: var(--heading);
+.tagline .highlight {
+    display: inline-block;
+    color: #2DD4BF;
+    font-size: 1.2rem;
+    font-weight: 700;
+
+    text-shadow:
+        0 0 10px rgba(45, 212, 191, 0.45),
+        0 0 20px rgba(45, 212, 191, 0.25);
+
+    animation: sloganGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes sloganGlow {
+
+    from {
+        text-shadow:
+            0 0 6px rgba(45, 212, 191, 0.3);
+    }
+
+    to {
+        text-shadow:
+            0 0 12px rgba(45, 212, 191, 0.6),
+            0 0 24px rgba(45, 212, 191, 0.35);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tagline .highlight {
+        animation: none;
+    }
 }
 
 
@@ -347,4 +382,270 @@ body::before {
 .vault-card {
     position: relative;
     z-index: 1;
+}
+
+/* =========================================
+   CIPHERVAULT - REGISTRATION PAGE
+   ========================================= */
+
+.register-card {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 520px;
+    padding: 36px 42px;
+    margin: 30px auto;
+    text-align: center;
+}
+
+/* Registration heading */
+
+.register-card h1 {
+    font-size: 2.2rem;
+    margin: 18px 0 8px;
+    color: #F0FDFA;
+}
+
+.register-card h1 span {
+    color: #2DD4BF;
+}
+
+.register-card h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #F0FDFA;
+    margin: 16px 0 8px;
+}
+
+/* Description */
+
+.register-description {
+    color: #B0C9C6;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+/* Registration form */
+
+.register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    text-align: left;
+}
+
+/* Individual input groups */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Labels */
+
+.form-group label {
+    color: #F0FDFA;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Input fields */
+
+.form-group input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 14px 16px;
+
+    background: #071E22;
+    color: #F0FDFA;
+
+    border: 1px solid #407774;
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background-color 0.3s ease;
+}
+
+/* Placeholder text */
+
+.form-group input::placeholder {
+    color: #91AEAB;
+}
+
+/* Input hover */
+
+.form-group input:hover {
+    border-color: #5EEAD4;
+}
+
+/* Input focus */
+
+.form-group input:focus {
+    outline: 2px solid #2DD4BF;
+    outline-offset: 2px;
+
+    border-color: #2DD4BF;
+    background: #09282C;
+
+    box-shadow: 0 0 14px rgba(45, 212, 191, 0.16);
+}
+
+/* Input instructions */
+
+.form-group small {
+    color: #A9C6C3;
+    font-size: 0.75rem;
+    line-height: 1.6;
+}
+
+/* Create account button */
+
+.register-form .create-account-btn {
+    box-sizing: border-box;
+    width: 100%;
+
+    padding: 15px 20px;
+    margin-top: 6px;
+
+    background: #2DD4BF;
+    color: #041214;
+
+    border: 2px solid #2DD4BF;
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Button hover */
+
+.register-form .create-account-btn:hover {
+    background: #5EEAD4;
+    border-color: #5EEAD4;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 22px rgba(45, 212, 191, 0.22);
+}
+
+/* Keyboard navigation */
+
+.register-form .create-account-btn:focus-visible {
+    outline: 3px solid #5EEAD4;
+    outline-offset: 4px;
+}
+
+/* Button click */
+
+.register-form .create-account-btn:active {
+    transform: translateY(0);
+}
+
+/* Validation messages */
+
+.form-alert {
+    padding: 14px;
+    margin-bottom: 20px;
+
+    border-radius: 10px;
+
+    font-size: 0.82rem;
+    line-height: 1.6;
+    text-align: left;
+}
+
+/* Hide empty messages */
+
+.form-alert:empty {
+    display: none;
+}
+
+/* Error message */
+
+.form-error {
+    background: rgba(239, 68, 68, 0.10);
+    border: 1px solid rgba(248, 113, 113, 0.45);
+    color: #FCA5A5;
+}
+
+/* Success message */
+
+.form-success {
+    background: rgba(45, 212, 191, 0.10);
+    border: 1px solid rgba(45, 212, 191, 0.40);
+    color: #5EEAD4;
+}
+
+/* Footer */
+
+.register-footer {
+    margin-top: 26px;
+    font-size: 0.85rem;
+}
+
+.register-footer a {
+    color: #2DD4BF;
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+}
+
+.register-footer a:hover {
+    color: #5EEAD4;
+    text-decoration: underline;
+}
+
+.register-footer a:focus-visible {
+    outline: 2px solid #5EEAD4;
+    outline-offset: 4px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+
+    .register-card {
+        padding: 28px 22px;
+        margin: 20px auto;
+    }
+
+    .register-card h1 {
+        font-size: 1.8rem;
+    }
+
+    .register-card h2 {
+        font-size: 1.1rem;
+    }
+
+    .form-group input {
+        font-size: 1rem;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .form-group input,
+    .register-form .create-account-btn {
+        transition: none;
+    }
+
+    .register-form .create-account-btn:hover {
+        transform: none;
+    }
 }

@@ -1,0 +1,214 @@
+/* CipherVault registration page. Load this after style.css.
+   The existing stylesheet supplies the font and the circuit background. */
+body:has(.register-card) {
+    box-sizing: border-box;
+    min-height: 100dvh;
+    height: auto;
+    overflow-y: auto;
+    padding: 24px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vault-card.register-card {
+    --mint: #42e3ca;
+    --soft: #a3c0bf;
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    align-items: center;
+    width: min(100%, 476px);
+    max-width: none;
+    min-width: 0;
+    height: auto;
+    margin: auto;
+    padding: clamp(20px, 5vw, 36px);
+    border: 1px solid #29534f;
+    border-radius: 22px;
+    background: linear-gradient(155deg, #0e302f, #091e22 54%);
+    box-shadow: 0 24px 72px #0006, inset 0 1px #ffffff08;
+    color: #effefa;
+    font: 400 14px/1.5 "JetBrains Mono", Consolas, monospace;
+    text-align: left;
+}
+
+.register-card *, .register-card *::before, .register-card *::after {
+    box-sizing: border-box;
+}
+
+/* The first row contains the lock, brand and home link. */
+.register-card .lock-icon {
+    grid-area: 1 / 1;
+    position: relative;
+    display: block;
+    width: 34px;
+    height: 34px;
+    margin: 0;
+    background: #123f3e;
+    border: 1px solid #25625c;
+    border-radius: 10px;
+    box-shadow: none;
+    animation: none;
+}
+
+.register-card .lock-icon span { display: none; }
+.register-card .lock-icon::before,
+.register-card .lock-icon::after {
+    content: "";
+    position: absolute;
+    inset: auto;
+    transform: none;
+    box-shadow: none;
+    background: none;
+    border: 2px solid var(--mint);
+}
+.register-card .lock-icon::before {
+    left: 10px; top: 6px; width: 12px; height: 10px;
+    border-bottom: 0;
+    border-radius: 7px 7px 0 0;
+}
+.register-card .lock-icon::after {
+    left: 8px; top: 14px; width: 16px; height: 12px;
+    border-radius: 3px;
+    background: radial-gradient(circle, var(--mint) 1.4px, transparent 1.6px);
+}
+.register-card h1 {
+    grid-area: 1 / 2;
+    margin: 0 0 0 10px;
+    font: 700 18px/1.2 "JetBrains Mono", Consolas, monospace;
+    letter-spacing: -0.8px;
+    color: #effefa;
+}
+.register-card h1 span { color: var(--mint); }
+.register-card .register-footer { grid-area: 1 / 3; margin: 0; }
+.register-card .register-footer a {
+    font: 500 13px/1.4 system-ui, sans-serif;
+    text-decoration: none;
+    color: #b3d4ce;
+    display: inline-block;
+    padding: 10px 0;
+}
+.register-card .register-footer a:hover { color: var(--mint); text-decoration: underline; }
+
+/* The rest of the page uses the full width of the card. */
+.register-card > :is(h2, .register-description, .form-alert, form) {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+.register-card h2 {
+    border-top: 1px solid #254441;
+    margin: 20px 0 0;
+    padding-top: 24px;
+    font: 700 clamp(23px, 5vw, 28px)/1.22 "JetBrains Mono", Consolas, monospace;
+    letter-spacing: -1.2px;
+    color: #effefa;
+}
+.register-card .register-description {
+    margin: 6px 0 0;
+    color: var(--soft);
+    font: 400 15px/1.45 system-ui, sans-serif;
+}
+.register-card .form-alert {
+    margin: 16px 0 0;
+    padding: 12px;
+    border-radius: 9px;
+    font: 500 14px/1.5 system-ui, sans-serif;
+    overflow-wrap: anywhere;
+}
+.register-card .form-alert:empty { display: none; }
+.register-card .form-error { color: #ffb5b5; background: #401e25; }
+.register-card .form-success { color: #89f4df; background: #113e37; }
+
+/* Keep each label, input and hint together on separate lines. */
+.register-card .register-form {
+    margin: 22px 0 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 17px;
+    text-align: left;
+}
+.register-card .form-group {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+}
+.register-card .form-group label {
+    font: 600 14px/1.4 system-ui, sans-serif;
+    color: #e8faf6;
+}
+.register-card .form-group input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 46px;
+    margin: 0;
+    padding: 0 14px 0 42px;
+    border-radius: 10px;
+    border: 1px solid #36605d;
+    color: #effefa;
+    background: #06191c var(--field-icon) 14px center / 18px 18px no-repeat;
+    font: 400 16px/1.4 system-ui, sans-serif;
+    caret-color: var(--mint);
+    color-scheme: dark;
+    transition: box-shadow .18s ease, border-color .18s ease;
+}
+.register-card #username {
+    --field-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237cb3ab' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M5 21v-1a7 6 0 0 1 14 0v1'/%3E%3C/svg%3E");
+}
+.register-card #email {
+    --field-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237cb3ab' stroke-width='1.7' stroke-linejoin='round'%3E%3Crect x='2.5' y='5' width='19' height='14' rx='3'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E");
+}
+.register-card #password {
+    --field-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237cb3ab' stroke-width='1.7'%3E%3Crect x='4.5' y='10' width='15' height='11' rx='2.5'/%3E%3Cpath d='M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14v3'/%3E%3C/svg%3E");
+}
+.register-card .form-group input::placeholder { color: #88a8a7; opacity: 1; }
+.register-card .form-group input:focus {
+    outline: 2px solid var(--mint);
+    outline-offset: 1px;
+    border-color: transparent;
+    box-shadow: 0 0 0 5px #42e3ca15;
+}
+.register-card .form-group small {
+    color: var(--soft);
+    font: 400 13px/1.4 system-ui, sans-serif;
+}
+.register-card .register-form .create-account-btn {
+    width: 100%;
+    min-height: 48px;
+    margin: 5px 0 0;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: var(--mint);
+    color: #031d1d;
+    font: 700 15px/1.4 "JetBrains Mono", Consolas, monospace;
+    letter-spacing: -0.3px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background .18s ease, transform .18s ease;
+}
+.register-card .create-account-btn::after { content: "→"; font-size: 19px; line-height: 1; }
+.register-card .register-form .create-account-btn:hover {
+    background: #73f3dc;
+    transform: translateY(-1px);
+}
+.register-card :is(button, a):focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
+@media (max-width: 370px) {
+    .register-card .register-footer { grid-area: auto / 1 / auto / -1; justify-self: center; margin-top: 8px; }
+}
+@media (max-height: 680px) {
+    body:has(.register-card) { padding-block: 12px; }
+    .vault-card.register-card { padding-block: 20px; }
+    .register-card h2 { margin-top: 10px; padding-top: 14px; }
+    .register-card .register-form { gap: 12px; margin-top: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .register-card .register-form .create-account-btn:hover { transform: none; }
+    .register-card .register-form .create-account-btn, .register-card .form-group input { transition: none; }
+}
