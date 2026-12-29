@@ -1,0 +1,394 @@
+
+.vault-card.register-card.login-card {
+    width: min(100%, 460px);
+    padding: clamp(24px, 5vw, 38px);
+
+    background: linear-gradient(
+        155deg,
+        #0E302F,
+        #091E22 55%
+    );
+
+    border: 1px solid #29534F;
+    border-radius: 22px;
+
+    box-shadow:
+        0 24px 72px rgba(0, 0, 0, 0.40),
+        0 0 35px rgba(45, 212, 191, 0.06),
+        inset 0 1px rgba(255, 255, 255, 0.04);
+
+    animation: loginAppear 0.5s ease-out;
+}
+
+
+/* Card Entry Animation */
+
+@keyframes loginAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Login Heading */
+
+.login-card h2 {
+    color: #EFFEFA;
+    font-size: 1.75rem;
+    font-weight: 700;
+
+    letter-spacing: -1px;
+    margin-bottom: 0;
+}
+
+
+/* Description */
+
+.login-card .register-description {
+    color: #A3C0BF;
+    font-size: 0.95rem;
+    line-height: 1.6;
+
+    margin-top: 8px;
+}
+
+
+/* Login Form */
+
+.login-card .login-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 20px;
+    margin-top: 26px;
+}
+
+
+/* Input Groups */
+
+.login-card .form-group {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+    text-align: left;
+}
+
+
+/* Input Labels */
+
+.login-card .form-group label {
+    color: #E8FAF6;
+
+    font-family: system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+
+    letter-spacing: 0.2px;
+}
+
+
+/* Input Fields */
+
+.login-card .form-group input {
+    box-sizing: border-box;
+
+    width: 100%;
+    height: 48px;
+
+    padding: 0 16px 0 44px;
+
+    border: 1px solid #36605D;
+    border-radius: 10px;
+
+    background-color: #06191C;
+
+    color: #EFFEFA;
+    caret-color: #42E3CA;
+
+    font-family: system-ui, sans-serif;
+    font-size: 16px;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background-color 0.25s ease;
+}
+
+
+/* Placeholder Text */
+
+.login-card .form-group input::placeholder {
+    color: #88A8A7;
+    opacity: 1;
+}
+
+
+/* Input Hover Effect */
+
+.login-card .form-group input:hover {
+    border-color: #4F9189;
+}
+
+
+/* Input Focus Effect */
+
+.login-card .form-group input:focus {
+    outline: 2px solid #42E3CA;
+    outline-offset: 1px;
+
+    border-color: transparent;
+    background-color: #092326;
+
+    box-shadow:
+        0 0 0 5px rgba(66, 227, 202, 0.08),
+        0 0 16px rgba(66, 227, 202, 0.10);
+}
+
+
+/* Login Button */
+
+.login-card .login-form .login-button {
+    box-sizing: border-box;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    min-height: 48px;
+
+    gap: 12px;
+    margin-top: 6px;
+    padding: 14px 20px;
+
+    background: #42E3CA;
+    color: #031D1D;
+
+    border: none;
+    border-radius: 10px;
+
+    font-family: "JetBrains Mono", monospace;
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+/* Login Button Hover */
+
+.login-card .login-form .login-button:hover {
+    background: #73F3DC;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 24px rgba(66, 227, 202, 0.20);
+}
+
+
+/* Login Button Click */
+
+.login-card .login-form .login-button:active {
+    transform: translateY(0);
+}
+
+
+/* Login Button Keyboard Focus */
+
+.login-card .login-form .login-button:focus-visible {
+    outline: 2px solid #73F3DC;
+    outline-offset: 4px;
+}
+
+
+/* Authentication Error Message */
+
+.login-card .form-error {
+    background: rgba(239, 68, 68, 0.12);
+
+    border: 1px solid rgba(248, 113, 113, 0.35);
+    border-radius: 10px;
+
+    color: #FFB5B5;
+
+    font-family: system-ui, sans-serif;
+    font-size: 14px;
+
+    padding: 13px 15px;
+    margin-top: 18px;
+
+    text-align: left;
+}
+
+
+/* Hide Empty Error Messages */
+
+.login-card .form-error:empty {
+    display: none;
+}
+
+
+/* Divider */
+
+.login-card .login-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+
+    margin: 2px 0;
+}
+
+
+/* Divider Lines */
+
+.login-card .login-divider::before,
+.login-card .login-divider::after {
+    content: "";
+
+    flex: 1;
+    height: 1px;
+
+    background: #29504E;
+}
+
+
+/* Divider Text */
+
+.login-card .login-divider span {
+    color: #91AEAB;
+
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    font-weight: 500;
+
+    letter-spacing: 1.5px;
+}
+
+
+/* Registration Link */
+
+.login-card .login-register-link {
+    margin: 0;
+
+    text-align: center;
+
+    font-family: system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+
+    color: #A3C0BF;
+    line-height: 1.7;
+}
+
+
+/* Create Account Link */
+
+.login-card .login-register-link a {
+    color: #42E3CA;
+
+    font-weight: 600;
+    text-decoration: none;
+
+    transition:
+        color 0.25s ease,
+        text-shadow 0.25s ease;
+}
+
+
+/* Create Account Hover */
+
+.login-card .login-register-link a:hover {
+    color: #73F3DC;
+
+    text-decoration: underline;
+
+    text-shadow:
+        0 0 12px rgba(66, 227, 202, 0.30);
+}
+
+
+/* Keyboard Accessibility */
+
+.login-card .login-register-link a:focus-visible {
+    outline: 2px solid #42E3CA;
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+
+/* Mobile Responsiveness */
+
+@media (max-width: 600px) {
+
+    .vault-card.register-card.login-card {
+        padding: 26px 22px;
+        border-radius: 18px;
+    }
+
+    .login-card h2 {
+        font-size: 1.5rem;
+    }
+
+    .login-card .login-form {
+        gap: 18px;
+    }
+
+    .login-card .form-group input {
+        height: 46px;
+        font-size: 16px;
+    }
+
+    .login-card .login-register-link {
+        font-size: 13px;
+    }
+}
+
+
+/* Smaller Laptop Screens */
+
+@media (max-height: 680px) {
+
+    .vault-card.register-card.login-card {
+        padding-block: 22px;
+    }
+
+    .login-card .login-form {
+        margin-top: 18px;
+        gap: 14px;
+    }
+}
+
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vault-card.register-card.login-card {
+        animation: none;
+    }
+
+    .login-card .form-group input,
+    .login-card .login-form .login-button {
+        transition: none;
+    }
+
+    .login-card .login-form .login-button:hover {
+        transform: none;
+    }
+}

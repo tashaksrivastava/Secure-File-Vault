@@ -32,25 +32,34 @@ public final class DatabaseConnection {
     }
 
     public static Connection getConnection()
-            throws SQLException {
+        throws SQLException {
 
-        String password = System.getenv(
-                TEST_MODE
+    String password = System.getenv(
+            TEST_MODE
                     ? "CIPHERVAULT_TEST_DB_PASSWORD"
                     : "CIPHERVAULT_DB_PASSWORD"
-        );
+    );
 
-        if (password == null || password.isBlank()) {
-
-            throw new SQLException(
-                    "Database password is not configured."
-            );
-        }
-
-        return DriverManager.getConnection(
-                URL,
-                USERNAME,
-                password
+    if (password == null || password.isBlank()) {
+        throw new SQLException(
+                "Database password is not configured."
         );
     }
+
+    try {
+        Class.forName("com.mysql.cj.jdbc.Driver");
+
+    } catch (ClassNotFoundException e) {
+
+        throw new SQLException(
+                "MySQL JDBC driver not found.", e
+        );
+    }
+
+    return DriverManager.getConnection(
+            URL,
+            USERNAME,
+            password
+    );
+}
 }

@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 234" fill="none">
+<style>
+  /* Spin the engraving around the fixed central lock. */
+  @keyframes turn { to { transform: rotate(360deg); } }
+  @keyframes glint { 50% { opacity: .35; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .outer, .dial, .inner {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .outer { animation: turn 76s linear infinite; }
+    .dial { animation: turn 48s linear infinite reverse; }
+    .inner { animation: turn 42s linear infinite; }
+    .glints { animation: glint 3.6s ease-in-out infinite; }
+  }
+</style>
+<defs>
+<linearGradient id="wave" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#448a7d" stop-opacity="0"/><stop offset=".28" stop-color="#448a7d" stop-opacity=".32"/><stop offset="1" stop-color="#156557" stop-opacity=".52"/></linearGradient>
+<linearGradient id="enamel" x1="0" x2="0.9" y1="0" y2=".9"><stop stop-color="#217269"/><stop offset="1" stop-color="#0a3834"/></linearGradient>
+<linearGradient id="gold" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#a47135"/><stop offset=".48" stop-color="#f5db9e"/><stop offset="1" stop-color="#af8440"/></linearGradient>
+<g id="lobe"><ellipse rx="28" ry="94" stroke="#237264" stroke-width=".7"/><ellipse rx="23" ry="87" stroke="#196c5f" stroke-width=".6"/></g>
+<g id="spoke"><path d="M0-73v9 M3.69-70.4l-.21 4 M7.36-70l-.42 3.9 M11-69.6l-.63 3.95 M14.64-69l-.83 3.93" stroke="#276962" stroke-width=".9"/></g>
+<path id="spark" d="M0-8Q1-1 7 0Q1 1 0 8Q-1 1-7 0Q-1-1 0-8" fill="#b68e4c"/>
+</defs>
+<g stroke="url(#wave)" stroke-width=".64"><path d="M-10 159 C146 144 154 -38 315 50 S484 280 670 62"/>
+<path d="M-10 161.31 C146 147.28 154 -32.14 315 54.21 S484 269.83 670 66.52"/>
+<path d="M-10 163.62 C146 150.55 154 -26.28 315 58.41 S484 259.66 670 71.03"/>
+<path d="M-10 165.93 C146 153.83 154 -20.41 315 62.62 S484 249.48 670 75.55"/>
+<path d="M-10 168.24 C146 157.1 154 -14.55 315 66.83 S484 239.31 670 80.07"/>
+<path d="M-10 170.55 C146 160.38 154 -8.69 315 71.03 S484 229.14 670 84.59"/>
+<path d="M-10 172.86 C146 163.66 154 -2.83 315 75.24 S484 218.97 670 89.1"/>
+<path d="M-10 175.17 C146 166.93 154 3.03 315 79.45 S484 208.79 670 93.62"/>
+<path d="M-10 177.48 C146 170.21 154 8.9 315 83.66 S484 198.62 670 98.14"/>
+<path d="M-10 179.79 C146 173.48 154 14.76 315 87.86 S484 188.45 670 102.66"/>
+<path d="M-10 182.1 C146 176.76 154 20.62 315 92.07 S484 178.28 670 107.17"/>
+<path d="M-10 184.41 C146 180.03 154 26.48 315 96.28 S484 168.1 670 111.69"/>
+<path d="M-10 186.72 C146 183.31 154 32.34 315 100.48 S484 157.93 670 116.21"/>
+<path d="M-10 189.03 C146 186.59 154 38.21 315 104.69 S484 147.76 670 120.72"/>
+<path d="M-10 191.34 C146 189.86 154 44.07 315 108.9 S484 137.59 670 125.24"/>
+<path d="M-10 193.66 C146 193.14 154 49.93 315 113.1 S484 127.41 670 129.76"/>
+<path d="M-10 195.97 C146 196.41 154 55.79 315 117.31 S484 117.24 670 134.28"/>
+<path d="M-10 198.28 C146 199.69 154 61.66 315 121.52 S484 107.07 670 138.79"/>
+<path d="M-10 200.59 C146 202.97 154 67.52 315 125.72 S484 96.9 670 143.31"/>
+<path d="M-10 202.9 C146 206.24 154 73.38 315 129.93 S484 86.72 670 147.83"/>
+<path d="M-10 205.21 C146 209.52 154 79.24 315 134.14 S484 76.55 670 152.34"/>
+<path d="M-10 207.52 C146 212.79 154 85.1 315 138.34 S484 66.38 670 156.86"/>
+<path d="M-10 209.83 C146 216.07 154 90.97 315 142.55 S484 56.21 670 161.38"/>
+<path d="M-10 212.14 C146 219.34 154 96.83 315 146.76 S484 46.03 670 165.9"/>
+<path d="M-10 214.45 C146 222.62 154 102.69 315 150.97 S484 35.86 670 170.41"/>
+<path d="M-10 216.76 C146 225.9 154 108.55 315 155.17 S484 25.69 670 174.93"/>
+<path d="M-10 219.07 C146 229.17 154 114.41 315 159.38 S484 15.52 670 179.45"/>
+<path d="M-10 221.38 C146 232.45 154 120.28 315 163.59 S484 5.34 670 183.97"/>
+<path d="M-10 223.69 C146 235.72 154 126.14 315 167.79 S484 -4.83 670 188.48"/>
+<path d="M-10 226 C146 239 154 132 315 172 S484 -15 670 193"/></g>
+<g stroke="url(#wave)" stroke-width=".52" opacity=".74"><path d="M-8 190 C163 117 240 305 371 112 S544 -44 670 92"/>
+<path d="M-8 194 C163 123 240 295 371 115 S544 -35 670 97"/>
+<path d="M-8 198 C163 129 240 285 371 118 S544 -26 670 102"/>
+<path d="M-8 202 C163 135 240 275 371 121 S544 -17 670 107"/>
+<path d="M-8 206 C163 141 240 265 371 124 S544 -8 670 112"/>
+<path d="M-8 210 C163 147 240 255 371 127 S544 1 670 117"/>
+<path d="M-8 214 C163 153 240 245 371 130 S544 10 670 122"/>
+<path d="M-8 218 C163 159 240 235 371 133 S544 19 670 127"/>
+<path d="M-8 222 C163 165 240 225 371 136 S544 28 670 132"/>
+<path d="M-8 226 C163 171 240 215 371 139 S544 37 670 137"/>
+<path d="M-8 230 C163 177 240 205 371 142 S544 46 670 142"/>
+<path d="M-8 234 C163 183 240 195 371 145 S544 55 670 147"/>
+<path d="M-8 238 C163 189 240 185 371 148 S544 64 670 152"/>
+<path d="M-8 242 C163 195 240 175 371 151 S544 73 670 157"/>
+<path d="M-8 246 C163 201 240 165 371 154 S544 82 670 162"/>
+<path d="M-8 250 C163 207 240 155 371 157 S544 91 670 167"/>
+<path d="M-8 254 C163 213 240 145 371 160 S544 100 670 172"/>
+<path d="M-8 258 C163 219 240 135 371 163 S544 109 670 177"/>
+<path d="M-8 262 C163 225 240 125 371 166 S544 118 670 182"/>
+<path d="M-8 266 C163 231 240 115 371 169 S544 127 670 187"/>
+<path d="M-8 270 C163 237 240 105 371 172 S544 136 670 192"/>
+<path d="M-8 274 C163 243 240 95 371 175 S544 145 670 197"/></g>
+<g transform="translate(401 116)">
+<circle r="108" stroke="#95b8a6" stroke-width=".6" stroke-dasharray="1 4"/>
+<circle r="100" stroke="#8ab6a9" stroke-width=".6"/>
+<circle r="93" fill="#e8efe5"/>
+<g class="outer">
+<use xlink:href="#lobe" transform="rotate(0)"/>
+<use xlink:href="#lobe" transform="rotate(7.5)"/>
+<use xlink:href="#lobe" transform="rotate(15)"/>
+<use xlink:href="#lobe" transform="rotate(22.5)"/>
+<use xlink:href="#lobe" transform="rotate(30)"/>
+<use xlink:href="#lobe" transform="rotate(37.5)"/>
+<use xlink:href="#lobe" transform="rotate(45)"/>
+<use xlink:href="#lobe" transform="rotate(52.5)"/>
+<use xlink:href="#lobe" transform="rotate(60)"/>
+<use xlink:href="#lobe" transform="rotate(67.5)"/>
+<use xlink:href="#lobe" transform="rotate(75)"/>
+<use xlink:href="#lobe" transform="rotate(82.5)"/>
+<use xlink:href="#lobe" transform="rotate(90)"/>
+<use xlink:href="#lobe" transform="rotate(97.5)"/>
+<use xlink:href="#lobe" transform="rotate(105)"/>
+<use xlink:href="#lobe" transform="rotate(112.5)"/>
+<use xlink:href="#lobe" transform="rotate(120)"/>
+<use xlink:href="#lobe" transform="rotate(127.5)"/>
+<use xlink:href="#lobe" transform="rotate(135)"/>
+<use xlink:href="#lobe" transform="rotate(142.5)"/>
+<use xlink:href="#lobe" transform="rotate(150)"/>
+<use xlink:href="#lobe" transform="rotate(157.5)"/>
+<use xlink:href="#lobe" transform="rotate(165)"/>
+<use xlink:href="#lobe" transform="rotate(172.5)"/>
+</g>
+<circle r="76" fill="#f6f3e6" stroke="#145d51" stroke-width="1.5"/>
+<g class="dial">
+<use xlink:href="#spoke" transform="rotate(0)"/>
+<use xlink:href="#spoke" transform="rotate(15)"/>
+<use xlink:href="#spoke" transform="rotate(30)"/>
+<use xlink:href="#spoke" transform="rotate(45)"/>
+<use xlink:href="#spoke" transform="rotate(60)"/>
+<use xlink:href="#spoke" transform="rotate(75)"/>
+<use xlink:href="#spoke" transform="rotate(90)"/>
+<use xlink:href="#spoke" transform="rotate(105)"/>
+<use xlink:href="#spoke" transform="rotate(120)"/>
+<use xlink:href="#spoke" transform="rotate(135)"/>
+<use xlink:href="#spoke" transform="rotate(150)"/>
+<use xlink:href="#spoke" transform="rotate(165)"/>
+<use xlink:href="#spoke" transform="rotate(180)"/>
+<use xlink:href="#spoke" transform="rotate(195)"/>
+<use xlink:href="#spoke" transform="rotate(210)"/>
+<use xlink:href="#spoke" transform="rotate(225)"/>
+<use xlink:href="#spoke" transform="rotate(240)"/>
+<use xlink:href="#spoke" transform="rotate(255)"/>
+<use xlink:href="#spoke" transform="rotate(270)"/>
+<use xlink:href="#spoke" transform="rotate(285)"/>
+<use xlink:href="#spoke" transform="rotate(300)"/>
+<use xlink:href="#spoke" transform="rotate(315)"/>
+<use xlink:href="#spoke" transform="rotate(330)"/>
+<use xlink:href="#spoke" transform="rotate(345)"/>
+</g>
+<circle r="63" fill="none" stroke="#226b5f" stroke-width="1.2" />
+<circle r="60" fill="url(#enamel)"/>
+<circle r="56" fill="none" stroke="#e4dbad" stroke-width="1.4" stroke-dasharray="1.6 1.6"/>
+<circle r="51" fill="none" stroke="url(#gold)" stroke-width="1.5" />
+<g class="inner">
+<ellipse rx="24" ry="48" transform="rotate(0)" stroke="#7eb6a1" stroke-width=".45"/>
+<ellipse rx="24" ry="48" transform="rotate(6.43)" stroke="#7eb6a1" stroke-width=".45"/>
+<ellipse rx="24" ry="48" transform="rotate(12.86)" stroke="#7eb6a1" stroke-width=".45"/>
+<ellipse rx="24" ry="48" transform="rotate(19.29)" stroke="#7eb6a1" stroke-width=".45"/>
+<ellipse rx="24" ry="48" transform="rotate(25.71)" stroke="#7eb6a1" stroke-width=".45"/>
+<ellipse rx="24" ry="48" transform="rotate(32.14)" stroke="#7eb6a1" stroke-width=".45"/>
+<ellipse rx="24" ry="48" transform="rotate(38.57)" stroke="#7eb6a1" stroke-width=".45"/>
+<ellipse rx="24" ry="48" transform="rotate(45)" stroke="#7eb6a1" stroke-width=".45"/>
+<ellipse rx="24" ry="48" transform="rotate(51.43)" stroke="#7eb6a1" stroke-width=".45"/>
+<ellipse rx="24" ry="48" transform="rotate(57.86)" stroke="#7eb6a1" stroke-width=".45"/>
+<ellipse rx="24" ry="48" transform="rotate(64.29)" stroke="#7eb6a1" stroke-width=".45"/>
+<ellipse rx="24" ry="48" transform="rotate(70.71)" stroke="#7eb6a1" stroke-width=".45"/>
+<ellipse rx="24" ry="48" transform="rotate(77.14)" stroke="#7eb6a1" stroke-width=".45"/>
+<ellipse rx="24" ry="48" transform="rotate(83.57)" stroke="#7eb6a1" stroke-width=".45"/>
+<ellipse rx="24" ry="48" transform="rotate(90)" stroke="#7eb6a1" stroke-width=".45"/>
+<ellipse rx="24" ry="48" transform="rotate(96.43)" stroke="#7eb6a1" stroke-width=".45"/>
+<ellipse rx="24" ry="48" transform="rotate(102.86)" stroke="#7eb6a1" stroke-width=".45"/>
+<ellipse rx="24" ry="48" transform="rotate(109.29)" stroke="#7eb6a1" stroke-width=".45"/>
+<ellipse rx="24" ry="48" transform="rotate(115.71)" stroke="#7eb6a1" stroke-width=".45"/>
+<ellipse rx="24" ry="48" transform="rotate(122.14)" stroke="#7eb6a1" stroke-width=".45"/>
+<ellipse rx="24" ry="48" transform="rotate(128.57)" stroke="#7eb6a1" stroke-width=".45"/>
+<ellipse rx="24" ry="48" transform="rotate(135)" stroke="#7eb6a1" stroke-width=".45"/>
+<ellipse rx="24" ry="48" transform="rotate(141.43)" stroke="#7eb6a1" stroke-width=".45"/>
+<ellipse rx="24" ry="48" transform="rotate(147.86)" stroke="#7eb6a1" stroke-width=".45"/>
+<ellipse rx="24" ry="48" transform="rotate(154.29)" stroke="#7eb6a1" stroke-width=".45"/>
+<ellipse rx="24" ry="48" transform="rotate(160.71)" stroke="#7eb6a1" stroke-width=".45"/>
+<ellipse rx="24" ry="48" transform="rotate(167.14)" stroke="#7eb6a1" stroke-width=".45"/>
+<ellipse rx="24" ry="48" transform="rotate(173.57)" stroke="#7eb6a1" stroke-width=".45"/>
+</g>
+<circle r="36" fill="url(#enamel)" stroke="#e7ce90"/>
+<path d="M-11-3v-8a11 11 0 1 1 22 0v8" stroke="#fff3cd" stroke-width="4"/>
+<rect x="-17" y="-5" width="34" height="26" rx="5" fill="#f9e4b0"/>
+<path d="M-1.8 8.2a3.5 3.5 0 1 1 3.6 0l1 6h-5.6Z" fill="#164c42"/>
+<use xlink:href="#spark" transform="rotate(0) translate(0 -100)"/>
+<use xlink:href="#spark" transform="rotate(90) translate(0 -100)"/>
+<use xlink:href="#spark" transform="rotate(180) translate(0 -100)"/>
+<use xlink:href="#spark" transform="rotate(270) translate(0 -100)"/>
+</g>
+<g class="glints">
+<use xlink:href="#spark" transform="translate(243 57) scale(1.2)"/><use xlink:href="#spark" transform="translate(545 174) scale(1.1)"/><use xlink:href="#spark" transform="translate(575 62) scale(.68)"/><use xlink:href="#spark" transform="translate(193 188) scale(.65)"/>
+</g>
+</svg>

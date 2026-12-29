@@ -38,7 +38,7 @@
 
         <div class="actions">
 
-            <a href="${pageContext.request.contextPath}/login.jsp"
+            <a href="${pageContext.request.contextPath}/login"
                class="btn btn-login">
                 Login
             </a>
