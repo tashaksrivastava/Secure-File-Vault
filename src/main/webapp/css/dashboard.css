@@ -1,241 +1,1186 @@
+/* ==========================================
+   CIPHERVAULT DASHBOARD
+   Day 6 - Secure File Upload
+   ========================================== */
+
+/* ==========================================
+   1. FONT CONFIGURATION
+   ========================================== */
+
 @font-face {
     font-family: "JetBrains Mono";
-    src: url("../Fonts/webfonts/JetBrainsMono-Bold.woff2") format("woff2");
+    src: url("../Fonts/webfonts/JetBrainsMono-Bold.woff2")
+         format("woff2");
     font-weight: 700;
     font-display: swap;
 }
 
-/* Light is also the fallback when JavaScript is disabled. */
+
+/* ==========================================
+   2. LIGHT MODE
+   ========================================== */
+
 :root {
     color-scheme: light;
+
     --paper: #f9f8f3;
     --surface: #fffefa;
+
     --ink: #192f31;
     --accent: #105e57;
     --muted: #536763;
+
     --rule: #d9dfd6;
     --wash: #e5f1e9;
+
     --gold: #ae7c32;
+
     --hero-start: #f7f5e9;
     --hero-end: #d5eae3;
-    --shadow: 0 6px 22px #193a3106;
+
+    --button-bg: #105e57;
+    --button-hover: #094940;
+    --button-text: #ffffff;
+
+    --upload-bg: #f5f9f6;
+    --upload-border: #77a79b;
+
+    --shadow: 0 6px 24px rgba(25, 58, 49, 0.06);
+
+    --button-shadow:
+        0 8px 22px rgba(16, 94, 87, 0.20);
+
     --mono: "JetBrains Mono", Consolas, monospace;
+
     --serif: Georgia, "Times New Roman", serif;
 }
 
+
+/* ==========================================
+   3. DARK MODE
+   ========================================== */
+
 :root[data-theme="dark"] {
     color-scheme: dark;
+
     --paper: #081c20;
     --surface: #0e282d;
+
     --ink: #f3f7ef;
     --accent: #65e0ca;
     --muted: #b0c8c6;
+
     --rule: #29494b;
     --wash: #183c40;
+
     --gold: #ecc782;
+
     --hero-start: #102f33;
     --hero-end: #164d4c;
-    --shadow: 0 8px 26px #020e1130;
+
+    --button-bg: #2dd4bf;
+    --button-hover: #65e0ca;
+    --button-text: #082528;
+
+    --upload-bg: #0b2227;
+    --upload-border: #438e83;
+
+    --shadow:
+        0 8px 28px rgba(2, 14, 17, 0.24);
+
+    --button-shadow:
+        0 8px 25px rgba(45, 212, 191, 0.18);
 }
+
+
+/* ==========================================
+   4. GLOBAL STYLING
+   ========================================== */
 
 .cv-shell {
     margin: 0;
     min-height: 100vh;
+
     background: var(--paper);
     color: var(--ink);
+
     font: 1rem/1.5 "Segoe UI", system-ui, sans-serif;
 }
 
-.cv-shell *, .cv-shell *::before, .cv-shell *::after { box-sizing: border-box; }
-.cv-shell [hidden] { display: none !important; }
-.cv-shell :is(h1, h2, h3, p, form) { margin: 0; }
-.cv-wrap { width: min(89%, 1120px); margin-inline: auto; }
+.cv-shell *,
+.cv-shell *::before,
+.cv-shell *::after {
+    box-sizing: border-box;
+}
+
+.cv-shell [hidden] {
+    display: none !important;
+}
+
+.cv-shell :is(h1, h2, h3, p, form) {
+    margin: 0;
+}
+
+.cv-wrap {
+    width: min(89%, 1120px);
+    margin-inline: auto;
+}
+
+.cv-icon {
+    width: 20px;
+    height: 20px;
+    flex: none;
+}
+
+
+/* ==========================================
+   5. GLOBAL BUTTON STYLES
+   ========================================== */
+
 .cv-shell button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+
     gap: 8px;
+
     min-width: 42px;
     min-height: 42px;
-    background: transparent;
+
     padding: 0;
+
+    background: transparent;
     color: var(--muted);
+
     border: 1px solid transparent;
     border-radius: 50%;
-    font: 600 .9rem "Segoe UI", system-ui, sans-serif;
+
+    font: 600 0.9rem "Segoe UI", system-ui, sans-serif;
+
     cursor: pointer;
 }
-.cv-shell button:hover { color: var(--accent); background: var(--wash); }
-.cv-shell button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-.cv-icon { width: 20px; height: 20px; flex: none; }
 
-/* Account bar */
-.cv-bar { background: var(--surface); border-bottom: 1px solid var(--rule); }
-.cv-nav, .cv-brand, .cv-account, .cv-profile, .cv-foot {
+.cv-shell button:hover {
+    color: var(--accent);
+    background: var(--wash);
+}
+
+.cv-shell button:focus-visible,
+.cv-shell input:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+
+/* ==========================================
+   6. NAVIGATION BAR
+   ========================================== */
+
+.cv-bar {
+    background: var(--surface);
+
+    border-bottom: 1px solid var(--rule);
+}
+
+.cv-nav,
+.cv-brand,
+.cv-account,
+.cv-profile,
+.cv-foot {
     display: flex;
     align-items: center;
 }
-.cv-nav { min-height: 76px; justify-content: space-between; gap: 12px; }
-.cv-brand { gap: 10px; font: 700 1.22rem var(--mono); letter-spacing: -.065em; }
-.cv-brand b { color: var(--accent); font-weight: 700; }
-.cv-logo { width: 32px; height: 36px; color: #10635b; }
-.cv-account { gap: clamp(12px, 2vw, 24px); }
-.cv-shell .cv-theme { border-color: var(--rule); }
-.cv-sun, [data-theme="dark"] .cv-moon { display: none; }
-[data-theme="dark"] .cv-sun { display: block; color: var(--gold); }
-.cv-profile { gap: 11px; }
+
+.cv-nav {
+    min-height: 76px;
+
+    justify-content: space-between;
+
+    gap: 12px;
+}
+
+.cv-brand {
+    gap: 10px;
+
+    font: 700 1.22rem var(--mono);
+
+    letter-spacing: -0.065em;
+}
+
+.cv-brand b {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.cv-logo {
+    width: 32px;
+    height: 36px;
+
+    color: #10635b;
+}
+
+:root[data-theme="dark"] .cv-logo {
+    color: #16776c;
+}
+
+.cv-account {
+    gap: clamp(12px, 2vw, 24px);
+}
+
+
+/* ==========================================
+   7. DARK AND LIGHT MODE TOGGLE
+   ========================================== */
+
+.cv-shell .cv-theme {
+    border-color: var(--rule);
+    background: var(--paper);
+}
+
+.cv-shell .cv-theme:hover {
+    background: var(--wash);
+    border-color: var(--accent);
+}
+
+.cv-sun,
+[data-theme="dark"] .cv-moon {
+    display: none;
+}
+
+[data-theme="dark"] .cv-sun {
+    display: block;
+    color: var(--gold);
+}
+
+
+/* ==========================================
+   8. PROFILE AVATAR
+   ========================================== */
+
+.cv-profile {
+    gap: 11px;
+}
+
 .cv-avatar {
     display: grid;
     place-items: center;
+
     width: 39px;
     height: 39px;
+
     border-radius: 50%;
-    background: linear-gradient(145deg, #1c7c70, #093d40);
+
+    background:
+        linear-gradient(
+            145deg,
+            #1c7c70,
+            #093d40
+        );
+
     color: #fff5d7;
-    box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--gold);
-    font: 700 .91rem var(--mono);
+
+    box-shadow:
+        0 0 0 2px var(--surface),
+        0 0 0 3px var(--gold);
+
+    font: 700 0.91rem var(--mono);
 }
+
 .cv-handle {
     max-width: 16ch;
+
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-weight: 600;
-    font-size: .95rem;
-}
-.cv-account form { border-left: 1px solid var(--rule); padding-left: 14px; }
-.cv-shell .cv-logout { border-radius: 10px; padding-inline: 10px; }
 
-/* Personal greeting and engraved seal */
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+
+/* ==========================================
+   9. LOGOUT BUTTON
+   ========================================== */
+
+.cv-account form {
+    border-left: 1px solid var(--rule);
+
+    padding-left: 14px;
+}
+
+.cv-shell .cv-logout {
+    border-radius: 10px;
+
+    padding-inline: 10px;
+}
+
+.cv-shell .cv-logout:hover {
+    background: #fce8e6;
+    color: #ae3636;
+}
+
+:root[data-theme="dark"] .cv-logout:hover {
+    background: #45292e;
+    color: #ffaaaa;
+}
+
+
+/* ==========================================
+   10. PERSONALIZED WELCOME BANNER
+   ========================================== */
+
 .cv-welcome {
     position: relative;
     isolation: isolate;
+
     overflow: hidden;
+
     display: flex;
     align-items: center;
+
+    min-height: 244px;
+
     margin-block: 32px;
-    background: linear-gradient(110deg, var(--hero-start), var(--hero-end));
+
+    padding: 36px clamp(22px, 4vw, 52px);
+
+    background:
+        linear-gradient(
+            110deg,
+            var(--hero-start),
+            var(--hero-end)
+        );
+
     border: 1px solid var(--rule);
     border-radius: 22px;
-    min-height: 244px;
-    padding: 36px clamp(22px, 4vw, 52px);
 }
-.cv-copy { width: 62%; min-width: 0; }
+
+.cv-copy {
+    width: 62%;
+    min-width: 0;
+}
+
 .cv-kicker {
     display: flex;
     align-items: center;
+
     gap: 10px;
-    text-transform: uppercase;
-    font: 700 .79rem var(--mono);
+
     color: var(--accent);
-    letter-spacing: .15em;
+
+    font: 700 0.79rem var(--mono);
+
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
 }
-.cv-kicker::before { content: ""; width: 28px; height: 2px; background: var(--gold); }
+
+.cv-kicker::before {
+    content: "";
+
+    width: 28px;
+    height: 2px;
+
+    background: var(--gold);
+}
+
 .cv-welcome h1 {
     margin: 14px 0 12px;
-    font: 400 clamp(2.1rem, 4.3vw, 3.75rem)/1.08 var(--serif);
-    letter-spacing: -.044em;
+
+    font:
+        400 clamp(2.1rem, 4.3vw, 3.75rem)/1.08
+        var(--serif);
+
+    letter-spacing: -0.044em;
+
     overflow-wrap: anywhere;
     text-wrap: balance;
 }
-.cv-name { color: var(--accent); font-style: italic; }
-.cv-caption, .cv-empty p { color: var(--muted); }
+
+.cv-name {
+    color: var(--accent);
+
+    font-style: italic;
+}
+
+.cv-caption {
+    color: var(--muted);
+}
+
+
+/* ==========================================
+   11. ANIMATED VAULT SEAL
+   ========================================== */
+
 .cv-art {
     position: absolute;
     z-index: -1;
+
     width: 55%;
+
     right: 0;
     top: 50%;
+
     transform: translateY(-50%);
+
     pointer-events: none;
-    mask-image: linear-gradient(to right, transparent 6%, black 37%);
+
+    mask-image:
+        linear-gradient(
+            to right,
+            transparent 6%,
+            black 37%
+        );
 }
+
 .cv-shell .cv-motion {
     position: absolute;
+
     bottom: 10px;
     right: 10px;
+
     min-width: 34px;
     min-height: 34px;
 }
-.cv-motion .cv-icon { width: 16px; height: 16px; }
-.cv-play, [data-paused="true"] .cv-pause { display: none; }
-[data-paused="true"] .cv-play { display: block; }
 
-/* File area */
-#files-title { font-size: 1.35rem; letter-spacing: -.035em; margin-bottom: 14px; }
-.cv-empty {
+.cv-motion .cv-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.cv-play,
+[data-paused="true"] .cv-pause {
+    display: none;
+}
+
+[data-paused="true"] .cv-play {
+    display: block;
+}
+
+
+/* ==========================================
+   12. FILES SECTION
+   ========================================== */
+
+#files-title {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+
+    font-size: 1.4rem;
+    font-weight: 600;
+
+    letter-spacing: -0.035em;
+
+    margin-bottom: 18px;
+}
+
+#files-title::after {
+    content: "";
+
+    flex: 1;
+
+    height: 1px;
+
+    background: var(--rule);
+}
+
+
+/* ==========================================
+   13. SECURE UPLOAD CARD
+   ========================================== */
+
+.cv-upload-card {
     display: grid;
-    place-items: center;
-    align-content: center;
-    gap: 10px;
-    min-height: 250px;
-    padding: 36px 18px;
+
+    grid-template-columns:
+        minmax(0, 0.85fr)
+        minmax(0, 1.15fr);
+
+    grid-template-areas:
+        "icon form"
+        "heading form"
+        "description form"
+        "message message";
+
+    grid-template-rows:
+        auto auto auto auto;
+
+    column-gap: 52px;
+    row-gap: 12px;
+
+    align-items: center;
+
+    padding: 42px 46px;
+
     background: var(--surface);
+
     border: 1px solid var(--rule);
-    border-radius: 18px;
-    text-align: center;
+    border-radius: 22px;
+
     box-shadow: var(--shadow);
 }
-.cv-empty-art { width: 92px; height: auto; margin-bottom: 6px; }
-.cv-empty h3 { font: 400 1.9rem/1.2 var(--serif); letter-spacing: -.035em; }
+
+
+/* ==========================================
+   14. UPLOAD ICON
+   ========================================== */
+
+.cv-upload-icon {
+    grid-area: icon;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 76px;
+    height: 76px;
+
+    border-radius: 22px;
+
+    background: var(--wash);
+    color: var(--accent);
+
+    border: 1px solid var(--rule);
+
+    align-self: end;
+}
+
+.cv-upload-icon svg {
+    width: 36px;
+    height: 36px;
+}
+
+
+/* ==========================================
+   15. UPLOAD HEADING AND DESCRIPTION
+   ========================================== */
+
+.cv-upload-card h3 {
+    grid-area: heading;
+
+    color: var(--ink);
+
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 3vw, 2.35rem);
+    font-weight: 400;
+
+    line-height: 1.15;
+
+    letter-spacing: -0.04em;
+
+    align-self: end;
+}
+
+.cv-upload-description {
+    grid-area: description;
+
+    max-width: 340px;
+
+    color: var(--muted);
+
+    font-size: 0.98rem;
+
+    line-height: 1.7;
+
+    align-self: start;
+}
+
+
+/* ==========================================
+   16. UPLOAD FORM
+   ========================================== */
+
+.cv-shell .cv-upload-form {
+    grid-area: form;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+
+    gap: 13px;
+
+    padding: 26px;
+
+    background: var(--upload-bg);
+
+    border: 1px solid var(--rule);
+    border-radius: 18px;
+}
+
+.cv-upload-form label {
+    color: var(--ink);
+
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    text-align: left;
+}
+
+
+/* ==========================================
+   17. FILE SELECTION INPUT
+   ========================================== */
+
+.cv-file-input {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    padding: 16px;
+
+    background: var(--surface);
+    color: var(--muted);
+
+    border: 1.5px dashed var(--upload-border);
+    border-radius: 13px;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+
+    cursor: pointer;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cv-file-input:hover {
+    border-color: var(--accent);
+
+    background: var(--wash);
+}
+
+.cv-file-input::file-selector-button {
+    padding: 11px 17px;
+
+    margin-right: 14px;
+
+    background: var(--wash);
+    color: var(--accent);
+
+    border: 1px solid var(--rule);
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.cv-file-input::file-selector-button:hover {
+    background: var(--button-bg);
+    color: var(--button-text);
+
+    border-color: var(--button-bg);
+}
+
+.cv-file-input:valid {
+    border-style: solid;
+    border-color: var(--accent);
+
+    color: var(--ink);
+}
+
+
+/* ==========================================
+   18. FILE FORMAT INFORMATION
+   ========================================== */
+
+.cv-upload-help {
+    color: var(--muted);
+
+    font-size: 0.84rem;
+
+    line-height: 1.6;
+    text-align: left;
+}
+
+
+/* ==========================================
+   19. ENCRYPT AND UPLOAD BUTTON
+   ========================================== */
+
+.cv-shell .cv-upload-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    width: 100%;
+
+    min-height: 52px;
+
+    padding: 14px 20px;
+
+    margin-top: 5px;
+
+    background: var(--button-bg);
+    color: var(--button-text);
+
+    border: 1px solid var(--button-bg);
+    border-radius: 13px;
+
+    font-family: var(--mono);
+    font-size: 0.95rem;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.cv-shell .cv-upload-button:hover {
+    background: var(--button-hover);
+    color: var(--button-text);
+
+    border-color: var(--button-hover);
+
+    box-shadow: var(--button-shadow);
+}
+
+.cv-upload-button .cv-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.cv-shell .cv-upload-button:disabled {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+
+    box-shadow: none;
+}
+
+
+/* ==========================================
+   20. UPLOAD NOTIFICATIONS
+   ========================================== */
+
+.cv-shell .cv-upload-message {
+    grid-area: message;
+
+    display: block;
+
+    width: 100%;
+
+    padding: 15px 20px;
+
+    margin-top: 12px;
+
+    background: var(--wash);
+    color: var(--ink);
+
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--accent);
+
+    border-radius: 12px;
+
+    font-size: 0.95rem;
+    font-weight: 500;
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.cv-shell .cv-upload-message:empty {
+    display: none;
+}
+
+
+/* ==========================================
+   21. FOOTER
+   ========================================== */
+
 .cv-foot {
     justify-content: center;
+
     gap: 7px;
-    padding: 24px 0 32px;
+
+    padding: 26px 0 34px;
+
     color: var(--muted);
-    font-size: .85rem;
+
+    font-size: 0.85rem;
+
+    text-align: center;
 }
-.cv-foot .cv-icon { width: 17px; height: 17px; }
+
+.cv-foot .cv-icon {
+    width: 17px;
+    height: 17px;
+}
+
+
+/* ==========================================
+   22. ANIMATIONS AND TRANSITIONS
+   ========================================== */
 
 @media (prefers-reduced-motion: no-preference) {
-    .cv-shell, .cv-bar, .cv-empty, .cv-shell button {
-        transition: background-color .2s, color .2s, border-color .2s;
+
+    .cv-shell,
+    .cv-bar,
+    .cv-upload-card,
+    .cv-upload-form,
+    .cv-file-input,
+    .cv-shell button {
+
+        transition:
+            background-color 0.25s ease,
+            color 0.25s ease,
+            border-color 0.25s ease,
+            box-shadow 0.25s ease,
+            transform 0.25s ease;
     }
-    .cv-avatar { transition: transform .2s ease; }
-    .cv-profile:hover .cv-avatar { transform: translateY(-2px); }
+
+    .cv-avatar,
+    .cv-upload-icon,
+    .cv-upload-icon svg,
+    .cv-upload-button .cv-icon {
+
+        transition: transform 0.25s ease;
+    }
+
+    .cv-profile:hover .cv-avatar {
+        transform: translateY(-3px);
+    }
+
+    .cv-shell .cv-theme:hover {
+        transform: rotate(12deg);
+    }
+
+    .cv-upload-card:hover .cv-upload-icon {
+        transform: translateY(-4px);
+    }
+
+    .cv-upload-card:hover .cv-upload-icon svg {
+        transform: translateY(-2px);
+    }
+
+    .cv-shell .cv-upload-button:hover {
+        transform: translateY(-3px);
+    }
+
+    .cv-shell .cv-upload-button:active {
+        transform: translateY(0);
+    }
+
+    .cv-upload-button:hover .cv-icon {
+        transform: scale(1.10);
+    }
+
+    .cv-file-input::file-selector-button {
+
+        transition:
+            background-color 0.25s ease,
+            color 0.25s ease;
+    }
+
+    .cv-upload-message:not(:empty) {
+        animation: messageAppear 0.35s ease;
+    }
+
+    .cv-upload-card {
+        animation: cardAppear 0.45s ease;
+    }
+}
+
+@keyframes cardAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes messageAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================
+   23. TABLET RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 900px) {
+
+    .cv-upload-card {
+        column-gap: 28px;
+
+        padding: 32px 28px;
+    }
+
+    .cv-shell .cv-upload-form {
+        padding: 20px;
+    }
+
+    .cv-upload-card h3 {
+        font-size: 1.9rem;
+    }
 }
 
 @media (max-width: 780px) {
-    .cv-handle { display: none; }
-    .cv-wrap { width: 92%; }
-    .cv-welcome { min-height: 210px; padding-block: 28px; }
-    .cv-copy { width: 60%; }
-    .cv-art { width: 62%; right: -4%; }
+
+    .cv-handle {
+        display: none;
+    }
+
+    .cv-wrap {
+        width: 92%;
+    }
+
+    .cv-welcome {
+        min-height: 210px;
+
+        padding-block: 28px;
+    }
+
+    .cv-copy {
+        width: 60%;
+    }
+
+    .cv-art {
+        width: 62%;
+        right: -4%;
+    }
+
+    .cv-upload-card {
+        display: flex;
+        flex-direction: column;
+
+        align-items: center;
+
+        gap: 15px;
+
+        padding: 32px 24px;
+
+        text-align: center;
+    }
+
+    .cv-upload-icon,
+    .cv-upload-card h3,
+    .cv-upload-description {
+        align-self: center;
+    }
+
+    .cv-upload-description {
+        max-width: 440px;
+    }
+
+    .cv-shell .cv-upload-form {
+        max-width: 520px;
+
+        margin-top: 10px;
+    }
 }
 
+
+/* ==========================================
+   24. MOBILE RESPONSIVE DESIGN
+   ========================================== */
+
 @media (max-width: 560px) {
-    .cv-nav { min-height: 66px; gap: 4px; }
-    .cv-brand { gap: 5px; font-size: 1rem; }
-    .cv-logo { width: 24px; height: 28px; }
-    .cv-account { gap: 10px; }
-    .cv-account form { padding: 0; border: 0; }
-    .cv-avatar { width: 32px; height: 32px; font-size: .78rem; }
-    .cv-logout span { display: none; }
-    .cv-shell .cv-logout { padding: 0; }
+
+    .cv-nav {
+        min-height: 66px;
+
+        gap: 4px;
+    }
+
+    .cv-brand {
+        gap: 5px;
+
+        font-size: 1rem;
+    }
+
+    .cv-logo {
+        width: 24px;
+        height: 28px;
+    }
+
+    .cv-account {
+        gap: 10px;
+    }
+
+    .cv-account form {
+        padding: 0;
+
+        border: 0;
+    }
+
+    .cv-avatar {
+        width: 32px;
+        height: 32px;
+
+        font-size: 0.78rem;
+    }
+
+    .cv-logout span {
+        display: none;
+    }
+
+    .cv-shell .cv-logout {
+        padding: 0;
+    }
+
     .cv-welcome {
         flex-direction: column-reverse;
+
         margin-block: 20px;
+
         padding: 16px 16px 28px;
+
         text-align: center;
+
         gap: 12px;
     }
-    .cv-copy { width: 100%; }
-    .cv-kicker { justify-content: center; }
-    .cv-kicker::before { display: none; }
-    .cv-welcome h1 { margin: 10px 0; font-size: clamp(1.9rem, 8.7vw, 2.6rem); }
+
+    .cv-copy {
+        width: 100%;
+    }
+
+    .cv-kicker {
+        justify-content: center;
+    }
+
+    .cv-kicker::before {
+        display: none;
+    }
+
+    .cv-welcome h1 {
+        margin: 10px 0;
+
+        font-size: clamp(1.9rem, 8.7vw, 2.6rem);
+    }
+
     .cv-art {
         position: static;
+
         width: 360px;
         max-width: none;
+
         flex: none;
+
         transform: translateX(-12.66%);
-        mask-image: linear-gradient(to right, transparent 18%, black 42%, black 82%, transparent);
+
+        mask-image:
+            linear-gradient(
+                to right,
+                transparent 18%,
+                black 42%,
+                black 82%,
+                transparent
+            );
     }
-    .cv-shell .cv-motion { top: 8px; bottom: auto; right: 8px; }
-    .cv-empty { min-height: 220px; }
-    .cv-foot { font-size: .77rem; }
+
+    .cv-shell .cv-motion {
+        top: 8px;
+        bottom: auto;
+        right: 8px;
+    }
+
+    #files-title {
+        font-size: 1.2rem;
+    }
+
+    .cv-upload-card {
+        padding: 26px 16px;
+
+        border-radius: 18px;
+    }
+
+    .cv-upload-icon {
+        width: 65px;
+        height: 65px;
+
+        border-radius: 18px;
+    }
+
+    .cv-upload-icon svg {
+        width: 30px;
+        height: 30px;
+    }
+
+    .cv-upload-card h3 {
+        font-size: 1.75rem;
+    }
+
+    .cv-upload-description {
+        font-size: 0.9rem;
+    }
+
+    .cv-shell .cv-upload-form {
+        padding: 16px;
+
+        gap: 12px;
+    }
+
+    .cv-file-input {
+        padding: 10px;
+
+        font-size: 0.8rem;
+    }
+
+    .cv-file-input::file-selector-button {
+        padding: 9px 10px;
+
+        margin-right: 7px;
+
+        font-size: 0.8rem;
+    }
+
+    .cv-shell .cv-upload-button {
+        min-height: 48px;
+
+        padding: 12px;
+
+        font-size: 0.85rem;
+    }
+
+    .cv-upload-help {
+        font-size: 0.78rem;
+    }
+
+    .cv-shell .cv-upload-message {
+        padding: 13px;
+
+        font-size: 0.85rem;
+    }
+
+    .cv-foot {
+        font-size: 0.77rem;
+    }
 }
 
 @media (max-width: 335px) {
-    .cv-brand span { display: none; }
+
+    .cv-brand span {
+        display: none;
+    }
+
+    .cv-shell .cv-upload-form {
+        padding: 12px;
+    }
+
+    .cv-shell .cv-upload-button {
+        font-size: 0.78rem;
+    }
 }

@@ -19,3 +19,7 @@ db.properties
 uploads/
 downloads/
 *.log
+
+# AES encryption keystore
+*.p12
+*.pfx
