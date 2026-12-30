@@ -12,7 +12,7 @@
     <title>CipherVault | Secure File Vault</title>
 
     <link rel="stylesheet"
-          href="${pageContext.request.contextPath}/css/style.css">
+          href="${pageContext.request.contextPath}/css/style.css?v=9">
 </head>
 
 <body>

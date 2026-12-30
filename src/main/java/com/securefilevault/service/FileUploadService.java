@@ -13,6 +13,9 @@ import java.nio.charset.*;
 
 public class FileUploadService {
 
+    public static final String MAX_FILE_SIZE_LABEL = String.format(
+            Locale.ROOT, "%.2f MB", FileCryptoService.MAX_FILE_BYTES / 1_000_000.0);
+
     private final FileDAO fileDAO;
 
     private final FileCryptoService cryptoService;
@@ -91,7 +94,7 @@ public class FileUploadService {
                 fileBytes.length > FileCryptoService.MAX_FILE_BYTES) {
 
             throw new IllegalArgumentException(
-                    "File size must be between 1 byte and 5 MiB.");
+                    "File size must be between 1 byte and " + MAX_FILE_SIZE_LABEL + ".");
         }
     }
 

@@ -1,7 +1,7 @@
 package com.securefilevault.servlet;
 
 import com.securefilevault.model.User;
-import com.securefilevault.service.UserService;
+import com.securefilevault.service.*;
 
 import jakarta.servlet.*;
 import jakarta.servlet.annotation.WebServlet;
@@ -21,11 +21,14 @@ public class LoginServlet extends HttpServlet {
 
     private UserService userService;
 
-    // Initialize UserService
+    // Shared login rate limiter
+    private final LoginRateLimiter limiter = new LoginRateLimiter();
+
     @Override
     public void init() throws ServletException {
 
         try {
+
             userService = new UserService();
 
         } catch (GeneralSecurityException e) {
@@ -35,9 +38,9 @@ public class LoginServlet extends HttpServlet {
         }
     }
 
-    // Handle GET requests
     @Override
-    protected void doGet(HttpServletRequest request,
+    protected void doGet(
+            HttpServletRequest request,
             HttpServletResponse response)
             throws ServletException, IOException {
 
@@ -45,7 +48,6 @@ public class LoginServlet extends HttpServlet {
 
         HttpSession session = request.getSession();
 
-        // Check whether the user is already logged in
         if (session.getAttribute("userId") != null) {
 
             response.sendRedirect(
@@ -57,8 +59,8 @@ public class LoginServlet extends HttpServlet {
         showForm(request, response, session);
     }
 
-    // Generate CSRF token and display login form
-    private void showForm(HttpServletRequest request,
+    private void showForm(
+            HttpServletRequest request,
             HttpServletResponse response,
             HttpSession session)
             throws ServletException, IOException {
@@ -71,9 +73,9 @@ public class LoginServlet extends HttpServlet {
                 .forward(request, response);
     }
 
-    // Handle POST requests
     @Override
-    protected void doPost(HttpServletRequest request,
+    protected void doPost(
+            HttpServletRequest request,
             HttpServletResponse response)
             throws ServletException, IOException {
 
@@ -81,7 +83,6 @@ public class LoginServlet extends HttpServlet {
 
         response.setHeader("Cache-Control", "no-store");
 
-        // Retrieve existing session
         HttpSession session = request.getSession(false);
 
         // Validate CSRF token
@@ -105,19 +106,42 @@ public class LoginServlet extends HttpServlet {
             return;
         }
 
-        // Retrieve user credentials
+        // Retrieve username
         String username = request.getParameter("username");
 
+        // Check login rate limits
+        int retry = limiter.tryAcquire(
+                request.getRemoteAddr(),
+                username);
+
+        // Temporarily reject excessive requests
+        if (retry > 0) {
+
+            // Inform the browser how long to wait
+            response.setIntHeader(
+                    "Retry-After",
+                    retry);
+
+            // Provide the waiting time to error.jsp
+            request.setAttribute(
+                    "retryAfter",
+                    retry);
+
+            // Trigger the custom HTTP 429 error page
+            response.sendError(429);
+
+            return;
+        }
+
+        // Retrieve password
         String input = request.getParameter("password");
 
-        // Convert password into character array
         char[] password = input == null
                 ? new char[0]
                 : input.toCharArray();
 
         Optional<User> result;
 
-        // Authenticate user through service layer
         try {
 
             result = userService.loginUser(
@@ -137,7 +161,6 @@ public class LoginServlet extends HttpServlet {
 
         } finally {
 
-            // Clear password character array
             Arrays.fill(password, '\0');
         }
 
@@ -154,15 +177,13 @@ public class LoginServlet extends HttpServlet {
         // Prevent session fixation
         session.invalidate();
 
-        // Create a new authenticated session
         HttpSession signedIn = request.getSession(true);
 
-        // Store authenticated user ID
         signedIn.setAttribute(
                 "userId",
                 result.get().getUserId());
 
-        // Set session inactivity timeout to 15 minutes
+        // Fifteen-minute inactivity timeout
         signedIn.setMaxInactiveInterval(15 * 60);
 
         // Record successful authentication
@@ -174,7 +195,6 @@ public class LoginServlet extends HttpServlet {
                 "auditSuccess",
                 true);
 
-        // Redirect authenticated user to dashboard
         response.sendRedirect(
                 request.getContextPath() + "/dashboard");
     }

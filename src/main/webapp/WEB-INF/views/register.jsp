@@ -15,7 +15,7 @@
     <title>Create Account | CipherVault</title>
 
     <link rel="stylesheet"
-      href="${pageContext.request.contextPath}/css/style.css">
+      href="${pageContext.request.contextPath}/css/style.css?v=9">
 
     <link rel="stylesheet"
       href="${pageContext.request.contextPath}/css/register.css?v=1">

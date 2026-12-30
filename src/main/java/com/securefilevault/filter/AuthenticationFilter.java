@@ -3,21 +3,11 @@ package com.securefilevault.filter;
 import com.securefilevault.dao.ActivityLogDAO;
 
 import jakarta.servlet.*;
-import jakarta.servlet.annotation.*;
 import jakarta.servlet.http.*;
 
 import java.io.*;
 import java.sql.*;
 
-@WebFilter(urlPatterns = {
-        "/login",
-        "/register",
-        "/logout",
-        "/dashboard",
-        "/upload",
-        "/download",
-        "/delete"
-})
 public class AuthenticationFilter implements Filter {
 
     private final ActivityLogDAO logs = new ActivityLogDAO();
@@ -146,6 +136,8 @@ public class AuthenticationFilter implements Filter {
                     case 404 -> "_UNAVAILABLE";
 
                     case 405 -> "_METHOD_REJECTED";
+
+                    case 429 -> "_RATE_LIMITED";
 
                     case 500 -> "_ERROR";
 

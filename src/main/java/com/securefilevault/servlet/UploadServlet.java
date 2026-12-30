@@ -14,7 +14,10 @@ import java.nio.charset.*;
 
 @WebServlet("/upload")
 
-@MultipartConfig(fileSizeThreshold = 5 * 1024 * 1024, maxFileSize = 5 * 1024 * 1024, maxRequestSize = 6 * 1024 * 1024)
+@MultipartConfig(
+        fileSizeThreshold = FileCryptoService.MAX_FILE_BYTES,
+        maxFileSize = FileCryptoService.MAX_FILE_BYTES,
+        maxRequestSize = FileCryptoService.MAX_FILE_BYTES + 1024 * 1024)
 public class UploadServlet extends HttpServlet {
 
     private static final long serialVersionUID = 1L;
@@ -90,7 +93,7 @@ public class UploadServlet extends HttpServlet {
 
             response.sendError(
                     413,
-                    "Maximum file size is 5 MiB.");
+                    "Maximum file size is " + FileUploadService.MAX_FILE_SIZE_LABEL + ".");
 
             return;
 
@@ -171,7 +174,7 @@ public class UploadServlet extends HttpServlet {
 
                 response.sendError(
                         413,
-                        "Maximum file size is 5 MiB.");
+                        "Maximum file size is " + FileUploadService.MAX_FILE_SIZE_LABEL + ".");
 
                 return;
             }

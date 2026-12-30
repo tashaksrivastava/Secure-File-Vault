@@ -1,0 +1,674 @@
+/* ==========================================
+   CIPHERVAULT
+   Custom Security Error Pages
+   Day 9
+   ========================================== */
+
+
+/* ==========================================
+   1. LOCAL FONTS
+   ========================================== */
+
+@font-face {
+    font-family: "Manrope";
+
+    src: url("../Fonts/Manrope/Manrope.ttf")
+         format("truetype");
+
+    font-weight: 200 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Source Sans 3";
+
+    src: url("../Fonts/SourceSans3/SourceSans3.ttf")
+         format("truetype");
+
+    font-weight: 200 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* ==========================================
+   2. LIGHT MODE
+   ========================================== */
+
+:root {
+
+    color-scheme: light;
+
+    --background: #f7f7f0;
+
+    --surface: #fffefa;
+
+    --text: #192f31;
+
+    --muted: #536763;
+
+    --accent: #105e57;
+
+    --gold: #96651e;
+
+    --border: #d6e1d8;
+
+    --wash: #e5f1e9;
+
+    --glow: rgba(50, 160, 137, 0.15);
+
+    --primary-bg: #105e57;
+
+    --primary-hover: #084c45;
+
+    --primary-text: #ffffff;
+
+    --shadow:
+        0 24px 70px rgba(23, 66, 58, 0.10);
+
+}
+
+
+/* ==========================================
+   3. DARK MODE
+   ========================================== */
+
+:root[data-theme="dark"] {
+
+    color-scheme: dark;
+
+    --background: #081c20;
+
+    --surface: #0e282d;
+
+    --text: #f3f7ef;
+
+    --muted: #b0c8c6;
+
+    --accent: #65e0ca;
+
+    --gold: #ecc782;
+
+    --border: #29494b;
+
+    --wash: #183c40;
+
+    --glow: rgba(45, 212, 191, 0.10);
+
+    --primary-bg: #2dd4bf;
+
+    --primary-hover: #65e0ca;
+
+    --primary-text: #082528;
+
+    --shadow:
+        0 24px 75px rgba(0, 0, 0, 0.28);
+
+}
+
+
+/* ==========================================
+   4. GLOBAL RESET
+   ========================================== */
+
+*,
+*::before,
+*::after {
+
+    box-sizing: border-box;
+
+}
+
+body {
+
+    margin: 0;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: grid;
+    place-items: center;
+
+    padding: 32px 20px;
+
+    background:
+        radial-gradient(
+            ellipse at 15% 15%,
+            var(--glow),
+            transparent 46%
+        ),
+        radial-gradient(
+            ellipse at 85% 90%,
+            var(--glow),
+            transparent 45%
+        ),
+        var(--background);
+
+    color: var(--text);
+
+    font-family:
+        "Source Sans 3",
+        "Segoe UI",
+        sans-serif;
+
+    -webkit-font-smoothing: antialiased;
+
+}
+
+
+/* ==========================================
+   5. ERROR CARD
+   ========================================== */
+
+.error-card {
+
+    position: relative;
+
+    width: min(100%, 580px);
+
+    padding: clamp(28px, 5vw, 52px);
+
+    overflow: hidden;
+
+    text-align: center;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: 28px;
+
+    box-shadow: var(--shadow);
+
+    animation: cardAppear 0.5s ease-out;
+
+}
+
+.error-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 25%;
+
+    width: 50%;
+    height: 3px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold),
+        transparent
+    );
+
+}
+
+
+/* ==========================================
+   6. CIPHERVAULT BRAND
+   ========================================== */
+
+.brand {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    color: var(--text);
+
+    text-decoration: none;
+
+    font-family:
+        "Manrope",
+        sans-serif;
+
+    font-size: 1.35rem;
+
+    font-weight: 800;
+
+    letter-spacing: -0.055em;
+
+}
+
+.brand svg {
+
+    color: #12685e;
+
+    flex-shrink: 0;
+
+}
+
+.brand-accent {
+
+    color: var(--accent);
+
+}
+
+
+/* ==========================================
+   7. VAULT SEAL ILLUSTRATION
+   ========================================== */
+
+.error-art {
+
+    position: relative;
+
+    width: 100%;
+
+    height: clamp(140px, 24vw, 185px);
+
+    margin: 26px auto 24px;
+
+    overflow: hidden;
+
+    border-radius: 18px;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            var(--glow),
+            transparent 72%
+        );
+
+}
+
+.error-art img {
+
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    height: 100%;
+
+    width: auto;
+
+    max-width: none;
+
+    transform: translate(-62.65%, -50%);
+
+    pointer-events: none;
+
+}
+
+
+/* ==========================================
+   8. HTTP STATUS LABEL
+   ========================================== */
+
+.status-label {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 14px;
+
+    color: var(--accent);
+
+    font-family:
+        "Manrope",
+        sans-serif;
+
+    font-size: 0.82rem;
+
+    font-weight: 800;
+
+    letter-spacing: 0.18em;
+
+    text-transform: uppercase;
+
+}
+
+.status-line {
+
+    width: 34px;
+
+    height: 2px;
+
+    border-radius: 10px;
+
+    background: var(--gold);
+
+    opacity: 0.75;
+
+}
+
+
+/* ==========================================
+   9. ERROR TITLE
+   ========================================== */
+
+.error-card h1 {
+
+    margin: 15px 0 12px;
+
+    color: var(--text);
+
+    font-family:
+        "Manrope",
+        sans-serif;
+
+    font-size: clamp(1.85rem, 4vw, 2.6rem);
+
+    font-weight: 750;
+
+    line-height: 1.18;
+
+    letter-spacing: -0.05em;
+
+    text-wrap: balance;
+
+}
+
+
+/* ==========================================
+   10. ERROR MESSAGE
+   ========================================== */
+
+.error-message {
+
+    max-width: 400px;
+
+    margin: 0 auto;
+
+    color: var(--muted);
+
+    font-size: 1.08rem;
+
+    font-weight: 400;
+
+    line-height: 1.65;
+
+    text-wrap: pretty;
+
+}
+
+
+/* ==========================================
+   11. RATE LIMIT MESSAGE
+   ========================================== */
+
+.retry-message {
+
+    display: inline-block;
+
+    margin: 20px 0 0;
+
+    padding: 11px 18px;
+
+    background: var(--wash);
+
+    color: var(--accent);
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+    font-size: 0.98rem;
+
+}
+
+.retry-message strong {
+
+    font-weight: 700;
+
+}
+
+
+/* ==========================================
+   12. NAVIGATION BUTTONS
+   ========================================== */
+
+.error-actions {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: stretch;
+
+    gap: 14px;
+
+    margin-top: 32px;
+
+}
+
+.button {
+
+    flex: 1;
+
+    display: inline-flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 10px;
+
+    min-height: 52px;
+
+    padding: 14px 20px;
+
+    border: 1px solid transparent;
+
+    border-radius: 14px;
+
+    font-family:
+        "Manrope",
+        sans-serif;
+
+    font-size: 0.94rem;
+
+    font-weight: 700;
+
+    text-decoration: none;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+
+}
+
+.primary-button {
+
+    background: var(--primary-bg);
+
+    color: var(--primary-text);
+
+    box-shadow:
+        0 8px 20px rgba(16, 94, 87, 0.15);
+
+}
+
+.primary-button:hover {
+
+    background: var(--primary-hover);
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 26px rgba(16, 94, 87, 0.22);
+
+}
+
+.primary-button span {
+
+    font-size: 1.25rem;
+
+    transition: transform 0.2s ease;
+
+}
+
+.primary-button:hover span {
+
+    transform: translateX(4px);
+
+}
+
+.secondary-button {
+
+    color: var(--accent);
+
+    background: var(--wash);
+
+    border-color: var(--border);
+
+}
+
+.secondary-button:hover {
+
+    border-color: var(--accent);
+
+    transform: translateY(-2px);
+
+}
+
+.button:active {
+
+    transform: translateY(0);
+
+}
+
+.button:focus-visible,
+.brand:focus-visible {
+
+    outline: 3px solid var(--accent);
+
+    outline-offset: 4px;
+
+}
+
+
+/* ==========================================
+   13. FOOTER
+   ========================================== */
+
+.error-footer {
+
+    margin-top: 32px;
+
+    padding-top: 22px;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--muted);
+
+    font-size: 0.98rem;
+
+    line-height: 1.6;
+
+}
+
+.error-footer em {
+
+    color: var(--accent);
+
+    font-weight: 600;
+
+}
+
+
+/* ==========================================
+   14. ENTRANCE ANIMATION
+   ========================================== */
+
+@keyframes cardAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(14px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* ==========================================
+   15. MOBILE RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 480px) {
+
+    body {
+
+        padding: 20px 14px;
+
+    }
+
+    .error-card {
+
+        padding: 30px 22px;
+
+        border-radius: 22px;
+
+    }
+
+    .error-actions {
+
+        flex-direction: column;
+
+        gap: 12px;
+
+    }
+
+    .button {
+
+        width: 100%;
+
+    }
+
+    .error-art {
+
+        height: 140px;
+
+        margin: 22px auto;
+
+    }
+
+    .error-message {
+
+        font-size: 1rem;
+
+    }
+
+}
+
+
+/* ==========================================
+   16. REDUCED MOTION ACCESSIBILITY
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+}

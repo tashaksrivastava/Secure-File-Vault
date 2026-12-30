@@ -1,3 +1,4 @@
+<%@ page import="com.securefilevault.service.FileUploadService" %>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 
     <!DOCTYPE html>
@@ -228,7 +229,7 @@
                         <p id="upload-help" class="cv-upload-help">
 
                             PDF, PNG, JPG, JPEG or TXT
-                            &middot; Maximum 5.24 MB
+                            &middot; Maximum ${FileUploadService.MAX_FILE_SIZE_LABEL}
 
                         </p>
 
