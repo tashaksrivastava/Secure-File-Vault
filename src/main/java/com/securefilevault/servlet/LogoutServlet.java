@@ -22,6 +22,8 @@ public class LogoutServlet extends HttpServlet {
             return;
         }
         session.invalidate();
+        // Record successful logout
+        request.setAttribute("auditSuccess", true);
         response.sendRedirect(request.getContextPath() + "/login");
     }
 }

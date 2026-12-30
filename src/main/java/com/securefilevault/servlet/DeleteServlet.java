@@ -110,6 +110,9 @@ public class DeleteServlet extends HttpServlet {
         try {
 
             // Delete file after ownership verification
+            // Record requested file ID
+            request.setAttribute("auditFileId", fileId);
+
             deleted = deleteService.deleteFile(
                     userId,
                     fileId);
@@ -137,7 +140,8 @@ public class DeleteServlet extends HttpServlet {
 
             return;
         }
-
+        // Record successful deletion
+        request.setAttribute("auditSuccess", true);
         // Store one-time success message
         session.setAttribute(
                 "uploadMessage",

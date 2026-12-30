@@ -20,8 +20,8 @@ public class FileDAO {
         }
     }
 
-    // Save encrypted file
-    public void saveFile(
+    // Save encrypted file and return generated file ID
+    public Long saveFile(
             FileInfo info,
             EncryptedFile encryptedFile) throws SQLException {
 
@@ -41,7 +41,10 @@ public class FileDAO {
 
         try (
                 Connection con = DatabaseConnection.getConnection();
-                PreparedStatement ps = con.prepareStatement(sql)) {
+
+                PreparedStatement ps = con.prepareStatement(
+                        sql,
+                        Statement.RETURN_GENERATED_KEYS)) {
 
             ps.setLong(1, info.userId());
 
@@ -63,6 +66,14 @@ public class FileDAO {
 
                 throw new SQLException(
                         "File could not be saved.");
+            }
+
+            // Retrieve automatically generated file ID
+            try (ResultSet keys = ps.getGeneratedKeys()) {
+
+                return keys.next()
+                        ? keys.getLong(1)
+                        : null;
             }
         }
     }

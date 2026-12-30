@@ -26,39 +26,45 @@ public class FileUploadService {
                 VaultKeyStore.fromEnvironment());
     }
 
-    public void uploadFile(
-            long userId,
-            String fileName,
-            byte[] fileBytes) throws SQLException, GeneralSecurityException {
+    public Long uploadFile(
+        long userId,
+        String fileName,
+        byte[] fileBytes)
+        throws SQLException, GeneralSecurityException {
 
-        if (userId <= 0) {
+    if (userId <= 0) {
 
-            throw new IllegalArgumentException(
-                    "Invalid user.");
-        }
-
-        validateFileName(fileName);
-
-        validateFileSize(fileBytes);
-
-        String fileType = detectFileType(
-                fileName,
-                fileBytes);
-
-        FileInfo info = new FileInfo(
-                userId,
-                fileName,
-                fileType,
-                fileBytes.length);
-
-        EncryptedFile encryptedFile = cryptoService.encrypt(
-                info,
-                fileBytes);
-
-        fileDAO.saveFile(
-                info,
-                encryptedFile);
+        throw new IllegalArgumentException(
+                "Invalid user.");
     }
+
+    // Validate file
+    validateFileName(fileName);
+
+    validateFileSize(fileBytes);
+
+    String fileType = detectFileType(
+            fileName,
+            fileBytes);
+
+    // Prepare file metadata
+    FileInfo info = new FileInfo(
+            userId,
+            fileName,
+            fileType,
+            fileBytes.length);
+
+    // Encrypt file
+    EncryptedFile encryptedFile =
+            cryptoService.encrypt(
+                    info,
+                    fileBytes);
+
+    // Save encrypted content and return file ID
+    return fileDAO.saveFile(
+            info,
+            encryptedFile);
+}
 
     private void validateFileName(String fileName) {
 

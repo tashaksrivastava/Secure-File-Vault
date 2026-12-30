@@ -84,6 +84,11 @@ public class RegisterServlet extends HttpServlet {
                     email,
                     password);
 
+            // Record registration outcome
+            request.setAttribute(
+                    "auditSuccess",
+                    result == RegistrationResult.CREATED);
+
             switch (result) {
 
                 case CREATED:

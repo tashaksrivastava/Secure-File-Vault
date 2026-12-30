@@ -17,8 +17,7 @@ public class LoginServlet extends HttpServlet {
 
     private static final long serialVersionUID = 1L;
 
-    private static final String LOGIN_PAGE =
-            "/WEB-INF/views/login.jsp";
+    private static final String LOGIN_PAGE = "/WEB-INF/views/login.jsp";
 
     private UserService userService;
 
@@ -32,15 +31,14 @@ public class LoginServlet extends HttpServlet {
         } catch (GeneralSecurityException e) {
 
             throw new ServletException(
-                    "Login service could not start.", e
-            );
+                    "Login service could not start.", e);
         }
     }
 
     // Handle GET requests
     @Override
     protected void doGet(HttpServletRequest request,
-                         HttpServletResponse response)
+            HttpServletResponse response)
             throws ServletException, IOException {
 
         response.setHeader("Cache-Control", "no-store");
@@ -51,8 +49,7 @@ public class LoginServlet extends HttpServlet {
         if (session.getAttribute("userId") != null) {
 
             response.sendRedirect(
-                    request.getContextPath() + "/dashboard"
-            );
+                    request.getContextPath() + "/dashboard");
 
             return;
         }
@@ -62,14 +59,13 @@ public class LoginServlet extends HttpServlet {
 
     // Generate CSRF token and display login form
     private void showForm(HttpServletRequest request,
-                          HttpServletResponse response,
-                          HttpSession session)
+            HttpServletResponse response,
+            HttpSession session)
             throws ServletException, IOException {
 
         request.setAttribute(
                 "csrfToken",
-                SessionForms.tokenFor(session)
-        );
+                SessionForms.tokenFor(session));
 
         request.getRequestDispatcher(LOGIN_PAGE)
                 .forward(request, response);
@@ -78,7 +74,7 @@ public class LoginServlet extends HttpServlet {
     // Handle POST requests
     @Override
     protected void doPost(HttpServletRequest request,
-                          HttpServletResponse response)
+            HttpServletResponse response)
             throws ServletException, IOException {
 
         request.setCharacterEncoding("UTF-8");
@@ -95,8 +91,7 @@ public class LoginServlet extends HttpServlet {
 
             response.sendError(
                     HttpServletResponse.SC_FORBIDDEN,
-                    "Reopen the login page and try again."
-            );
+                    "Reopen the login page and try again.");
 
             return;
         }
@@ -105,18 +100,15 @@ public class LoginServlet extends HttpServlet {
         if (session.getAttribute("userId") != null) {
 
             response.sendRedirect(
-                    request.getContextPath() + "/dashboard"
-            );
+                    request.getContextPath() + "/dashboard");
 
             return;
         }
 
         // Retrieve user credentials
-        String username =
-                request.getParameter("username");
+        String username = request.getParameter("username");
 
-        String input =
-                request.getParameter("password");
+        String input = request.getParameter("password");
 
         // Convert password into character array
         char[] password = input == null
@@ -130,8 +122,7 @@ public class LoginServlet extends HttpServlet {
 
             result = userService.loginUser(
                     username,
-                    password
-            );
+                    password);
 
         } catch (SQLException | GeneralSecurityException e) {
 
@@ -140,8 +131,7 @@ public class LoginServlet extends HttpServlet {
 
             response.sendError(
                     HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
-                    "Login is temporarily unavailable."
-            );
+                    "Login is temporarily unavailable.");
 
             return;
 
@@ -170,15 +160,22 @@ public class LoginServlet extends HttpServlet {
         // Store authenticated user ID
         signedIn.setAttribute(
                 "userId",
-                result.get().getUserId()
-        );
+                result.get().getUserId());
 
         // Set session inactivity timeout to 15 minutes
         signedIn.setMaxInactiveInterval(15 * 60);
 
+        // Record successful authentication
+        request.setAttribute(
+                "auditLoginId",
+                result.get().getUserId());
+
+        request.setAttribute(
+                "auditSuccess",
+                true);
+
         // Redirect authenticated user to dashboard
         response.sendRedirect(
-                request.getContextPath() + "/dashboard"
-        );
+                request.getContextPath() + "/dashboard");
     }
 }

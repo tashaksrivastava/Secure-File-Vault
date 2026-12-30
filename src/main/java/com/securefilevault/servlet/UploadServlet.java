@@ -14,11 +14,7 @@ import java.nio.charset.*;
 
 @WebServlet("/upload")
 
-@MultipartConfig(
-        fileSizeThreshold = 5 * 1024 * 1024,
-        maxFileSize = 5 * 1024 * 1024,
-        maxRequestSize = 6 * 1024 * 1024
-)
+@MultipartConfig(fileSizeThreshold = 5 * 1024 * 1024, maxFileSize = 5 * 1024 * 1024, maxRequestSize = 6 * 1024 * 1024)
 public class UploadServlet extends HttpServlet {
 
     private static final long serialVersionUID = 1L;
@@ -39,8 +35,7 @@ public class UploadServlet extends HttpServlet {
                     + e.getClass().getSimpleName());
 
             throw new ServletException(
-                    "Upload service could not start."
-            );
+                    "Upload service could not start.");
         }
     }
 
@@ -48,27 +43,23 @@ public class UploadServlet extends HttpServlet {
     @Override
     protected void doPost(
             HttpServletRequest request,
-            HttpServletResponse response
-    ) throws IOException, ServletException {
+            HttpServletResponse response) throws IOException, ServletException {
 
         request.setCharacterEncoding("UTF-8");
 
         response.setHeader(
                 "Cache-Control",
-                "no-store"
-        );
+                "no-store");
 
         // Retrieve existing session
         HttpSession session = request.getSession(false);
 
         // Verify authenticated user
         if (session == null ||
-                !(session.getAttribute("userId")
-                        instanceof Long userId)) {
+                !(session.getAttribute("userId") instanceof Long userId)) {
 
             response.sendRedirect(
-                    request.getContextPath() + "/login"
-            );
+                    request.getContextPath() + "/login");
 
             return;
         }
@@ -83,8 +74,7 @@ public class UploadServlet extends HttpServlet {
 
             response.sendError(
                     HttpServletResponse.SC_UNSUPPORTED_MEDIA_TYPE,
-                    "Invalid request format."
-            );
+                    "Invalid request format.");
 
             return;
         }
@@ -100,8 +90,7 @@ public class UploadServlet extends HttpServlet {
 
             response.sendError(
                     413,
-                    "Maximum file size is 5 MiB."
-            );
+                    "Maximum file size is 5 MiB.");
 
             return;
 
@@ -109,8 +98,7 @@ public class UploadServlet extends HttpServlet {
 
             response.sendError(
                     HttpServletResponse.SC_BAD_REQUEST,
-                    "Invalid upload request."
-            );
+                    "Invalid upload request.");
 
             return;
         }
@@ -124,8 +112,7 @@ public class UploadServlet extends HttpServlet {
 
                 response.sendError(
                         HttpServletResponse.SC_BAD_REQUEST,
-                        "Invalid form submission."
-                );
+                        "Invalid form submission.");
 
                 return;
             }
@@ -139,21 +126,18 @@ public class UploadServlet extends HttpServlet {
 
                 response.sendError(
                         HttpServletResponse.SC_FORBIDDEN,
-                        "Invalid security token."
-                );
+                        "Invalid security token.");
 
                 return;
             }
 
             String csrfToken;
 
-            try (InputStream tokenInput =
-                         tokenPart.getInputStream()) {
+            try (InputStream tokenInput = tokenPart.getInputStream()) {
 
                 csrfToken = new String(
                         tokenInput.readNBytes(128),
-                        StandardCharsets.UTF_8
-                );
+                        StandardCharsets.UTF_8);
             }
 
             // Validate CSRF token
@@ -161,8 +145,7 @@ public class UploadServlet extends HttpServlet {
 
                 response.sendError(
                         HttpServletResponse.SC_FORBIDDEN,
-                        "Invalid or expired request."
-                );
+                        "Invalid or expired request.");
 
                 return;
             }
@@ -176,8 +159,7 @@ public class UploadServlet extends HttpServlet {
 
                 session.setAttribute(
                         "uploadMessage",
-                        "Please select a non-empty file."
-                );
+                        "Please select a non-empty file.");
 
                 redirectToDashboard(request, response);
 
@@ -185,13 +167,11 @@ public class UploadServlet extends HttpServlet {
             }
 
             // Validate maximum file size
-            if (filePart.getSize() >
-                    FileCryptoService.MAX_FILE_BYTES) {
+            if (filePart.getSize() > FileCryptoService.MAX_FILE_BYTES) {
 
                 response.sendError(
                         413,
-                        "Maximum file size is 5 MiB."
-                );
+                        "Maximum file size is 5 MiB.");
 
                 return;
             }
@@ -200,12 +180,10 @@ public class UploadServlet extends HttpServlet {
             String fileName = filePart.getSubmittedFileName();
 
             // Read file contents
-            try (InputStream input =
-                         filePart.getInputStream()) {
+            try (InputStream input = filePart.getInputStream()) {
 
                 fileBytes = input.readNBytes(
-                        FileCryptoService.MAX_FILE_BYTES + 1
-                );
+                        FileCryptoService.MAX_FILE_BYTES + 1);
             }
 
             // Verify complete file was received
@@ -213,31 +191,36 @@ public class UploadServlet extends HttpServlet {
 
                 response.sendError(
                         HttpServletResponse.SC_BAD_REQUEST,
-                        "Incomplete file upload."
-                );
+                        "Incomplete file upload.");
 
                 return;
             }
 
-            // Validate, encrypt and store the file
-            uploadService.uploadFile(
+            // Upload encrypted file and retrieve generated ID
+            Long fileId = uploadService.uploadFile(
                     userId,
                     fileName,
-                    fileBytes
-            );
+                    fileBytes);
+
+            // Record successful file upload
+            request.setAttribute(
+                    "auditFileId",
+                    fileId);
+
+            request.setAttribute(
+                    "auditSuccess",
+                    true);
 
             // Set success message
             session.setAttribute(
                     "uploadMessage",
-                    "File encrypted and uploaded successfully."
-            );
+                    "File encrypted and uploaded successfully.");
 
         } catch (IllegalArgumentException e) {
 
             session.setAttribute(
                     "uploadMessage",
-                    "Invalid file name, format or size."
-            );
+                    "Invalid file name, format or size.");
 
         } catch (SQLException e) {
 
@@ -248,8 +231,7 @@ public class UploadServlet extends HttpServlet {
 
             session.setAttribute(
                     "uploadMessage",
-                    "Unable to save the file. Please try again."
-            );
+                    "Unable to save the file. Please try again.");
 
         } catch (GeneralSecurityException e) {
 
@@ -258,8 +240,7 @@ public class UploadServlet extends HttpServlet {
 
             session.setAttribute(
                     "uploadMessage",
-                    "Encryption failed. File was not uploaded."
-            );
+                    "Encryption failed. File was not uploaded.");
 
         } finally {
 
@@ -290,11 +271,9 @@ public class UploadServlet extends HttpServlet {
     // Dashboard redirect helper method
     private void redirectToDashboard(
             HttpServletRequest request,
-            HttpServletResponse response
-    ) throws IOException {
+            HttpServletResponse response) throws IOException {
 
         response.sendRedirect(
-                request.getContextPath() + "/dashboard"
-        );
+                request.getContextPath() + "/dashboard");
     }
 }
