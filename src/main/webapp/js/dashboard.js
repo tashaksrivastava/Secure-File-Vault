@@ -90,3 +90,146 @@
         reducedMotion.addEventListener("change", updateMotion);
     });
 })();
+
+/* ==========================================
+   DAY 7 — FILE DELETE CONFIRMATION
+   ========================================== */
+
+(() => {
+
+    "use strict";
+
+    document.addEventListener("DOMContentLoaded", () => {
+
+        const dialog =
+            document.getElementById("delete-dialog");
+
+        const form =
+            document.getElementById("delete-form");
+
+        const fileIdInput =
+            document.getElementById("delete-file-id");
+
+        const fileNameDisplay =
+            document.getElementById("delete-file-name");
+
+        const cancelButton =
+            document.getElementById("cancel-delete");
+
+        const confirmButton =
+            document.getElementById("confirm-delete");
+
+        const deleteButtons =
+            document.querySelectorAll(".cv-delete-button");
+
+        // Verify required elements exist
+        if (!dialog ||
+            !form ||
+            !fileIdInput ||
+            !fileNameDisplay ||
+            !cancelButton ||
+            !confirmButton ||
+            typeof dialog.showModal !== "function") {
+
+            return;
+        }
+
+        let activeButton = null;
+
+        // Handle delete button clicks
+        deleteButtons.forEach((button) => {
+
+            button.hidden = false;
+
+            button.addEventListener("click", () => {
+
+                const fileId = button.dataset.fileId;
+
+                const row = button.closest("tr");
+
+                const fileName =
+                    row?.querySelector(".cv-file-name")
+                        ?.textContent.trim();
+
+                if (!fileId ||
+                    !/^[1-9][0-9]{0,18}$/.test(fileId) ||
+                    !fileName) {
+
+                    return;
+                }
+
+                activeButton = button;
+
+                // Set selected file details
+                fileIdInput.value = fileId;
+
+                fileNameDisplay.textContent = fileName;
+
+                confirmButton.disabled = false;
+
+                confirmButton.textContent = "Delete file";
+
+                // Open confirmation dialog
+                dialog.showModal();
+
+                cancelButton.focus();
+            });
+        });
+
+        // Cancel deletion
+        cancelButton.addEventListener("click", () => {
+
+            dialog.close();
+        });
+
+        // Reset dialog after closing
+        dialog.addEventListener("close", () => {
+
+            fileIdInput.value = "";
+
+            fileNameDisplay.textContent = "";
+
+            confirmButton.disabled = false;
+
+            confirmButton.textContent = "Delete file";
+
+            if (activeButton) {
+
+                activeButton.focus();
+
+                activeButton = null;
+            }
+        });
+
+        // Prevent duplicate form submissions
+        form.addEventListener("submit", (event) => {
+
+            if (!dialog.open ||
+                !fileIdInput.value ||
+                confirmButton.disabled) {
+
+                event.preventDefault();
+
+                return;
+            }
+
+            confirmButton.disabled = true;
+
+            confirmButton.textContent = "Deleting...";
+        });
+
+        // Reset state when returning through browser history
+        window.addEventListener("pageshow", () => {
+
+            if (dialog.open) {
+
+                dialog.close();
+            }
+
+            confirmButton.disabled = false;
+
+            confirmButton.textContent = "Delete file";
+        });
+    });
+
+})();

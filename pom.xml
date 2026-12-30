@@ -29,6 +29,22 @@
         <scope>runtime</scope>
     </dependency>
 
+    <!-- Jakarta Standard Tag Library API -->
+
+<dependency>
+    <groupId>jakarta.servlet.jsp.jstl</groupId>
+    <artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
+    <version>3.0.2</version>
+</dependency>
+
+<!-- Jakarta Standard Tag Library Implementation -->
+
+<dependency>
+    <groupId>org.glassfish.web</groupId>
+    <artifactId>jakarta.servlet.jsp.jstl</artifactId>
+    <version>3.0.1</version>
+</dependency>
+
 </dependencies>
 
 <build>

@@ -9,8 +9,7 @@
 
 @font-face {
     font-family: "JetBrains Mono";
-    src: url("../Fonts/webfonts/JetBrainsMono-Bold.woff2")
-         format("woff2");
+    src: url("../Fonts/webfonts/JetBrainsMono-Bold.woff2") format("woff2");
     font-weight: 700;
     font-display: swap;
 }
@@ -271,11 +270,9 @@
     border-radius: 50%;
 
     background:
-        linear-gradient(
-            145deg,
+        linear-gradient(145deg,
             #1c7c70,
-            #093d40
-        );
+            #093d40);
 
     color: #fff5d7;
 
@@ -345,11 +342,9 @@
     padding: 36px clamp(22px, 4vw, 52px);
 
     background:
-        linear-gradient(
-            110deg,
+        linear-gradient(110deg,
             var(--hero-start),
-            var(--hero-end)
-        );
+            var(--hero-end));
 
     border: 1px solid var(--rule);
     border-radius: 22px;
@@ -387,8 +382,7 @@
     margin: 14px 0 12px;
 
     font:
-        400 clamp(2.1rem, 4.3vw, 3.75rem)/1.08
-        var(--serif);
+        400 clamp(2.1rem, 4.3vw, 3.75rem)/1.08 var(--serif);
 
     letter-spacing: -0.044em;
 
@@ -425,11 +419,9 @@
     pointer-events: none;
 
     mask-image:
-        linear-gradient(
-            to right,
+        linear-gradient(to right,
             transparent 6%,
-            black 37%
-        );
+            black 37%);
 }
 
 .cv-shell .cv-motion {
@@ -494,8 +486,7 @@
     display: grid;
 
     grid-template-columns:
-        minmax(0, 0.85fr)
-        minmax(0, 1.15fr);
+        minmax(0, 0.85fr) minmax(0, 1.15fr);
 
     grid-template-areas:
         "icon form"
@@ -1082,13 +1073,11 @@
         transform: translateX(-12.66%);
 
         mask-image:
-            linear-gradient(
-                to right,
+            linear-gradient(to right,
                 transparent 18%,
                 black 42%,
                 black 82%,
-                transparent
-            );
+                transparent);
     }
 
     .cv-shell .cv-motion {
@@ -1182,5 +1171,2425 @@
 
     .cv-shell .cv-upload-button {
         font-size: 0.78rem;
+    }
+}
+
+/* ==========================================
+   DAY 7 - FILE LISTING
+   ========================================== */
+
+.cv-library {
+    margin-top: 38px;
+    margin-bottom: 12px;
+}
+
+.cv-library-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.cv-library-header h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    scroll-margin-top: 24px;
+}
+
+/* Encryption Label */
+
+.cv-encryption-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 8px 13px;
+
+    background: var(--wash);
+    color: var(--accent);
+
+    border: 1px solid var(--rule);
+    border-radius: 30px;
+
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+/* File Listing Card */
+
+.cv-library-card {
+    background: var(--surface);
+
+    border: 1px solid var(--rule);
+    border-radius: 20px;
+
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.cv-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* File Table */
+
+.cv-file-table {
+    width: 100%;
+
+    border-collapse: collapse;
+    text-align: left;
+
+    color: var(--ink);
+}
+
+.cv-file-table thead {
+    background: var(--wash);
+}
+
+.cv-file-table th {
+    padding: 18px 24px;
+
+    color: var(--accent);
+
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+
+    white-space: nowrap;
+}
+
+.cv-file-table td {
+    padding: 20px 24px;
+
+    border-bottom: 1px solid var(--rule);
+
+    vertical-align: middle;
+}
+
+.cv-file-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.cv-file-table tbody tr:hover {
+    background: var(--upload-bg);
+}
+
+/* File Identity */
+
+.cv-file-identity {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.cv-file-name {
+    color: var(--ink);
+
+    font-size: 0.97rem;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+/* File Type Badges */
+
+.cv-type-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 49px;
+    height: 42px;
+
+    border-radius: 11px;
+
+    background: var(--wash);
+    color: var(--accent);
+
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+
+/* Light Mode Badges */
+
+.cv-type-badge[data-type="PDF"] {
+    background: #fce8e6;
+    color: #a62d2d;
+}
+
+.cv-type-badge[data-type="PNG"] {
+    background: #ede7fa;
+    color: #6744a3;
+}
+
+.cv-type-badge[data-type="JPG"] {
+    background: #fff0d5;
+    color: #86530b;
+}
+
+.cv-type-badge[data-type="TXT"] {
+    background: #e1eefc;
+    color: #205a94;
+}
+
+/* Dark Mode Badges */
+
+:root[data-theme="dark"] .cv-type-badge[data-type="PDF"] {
+    background: #45292e;
+    color: #ffaaaa;
+}
+
+:root[data-theme="dark"] .cv-type-badge[data-type="PNG"] {
+    background: #352b49;
+    color: #d6baff;
+}
+
+:root[data-theme="dark"] .cv-type-badge[data-type="JPG"] {
+    background: #47391f;
+    color: #ffd38a;
+}
+
+:root[data-theme="dark"] .cv-type-badge[data-type="TXT"] {
+    background: #193a54;
+    color: #a4d4ff;
+}
+
+/* File Size and Date */
+
+.cv-file-size {
+    color: var(--muted);
+
+    font-family: var(--mono);
+    font-size: 0.85rem;
+
+    white-space: nowrap;
+}
+
+.cv-file-date {
+    color: var(--muted);
+
+    font-size: 0.9rem;
+
+    white-space: nowrap;
+}
+
+/* Empty Vault */
+
+.cv-library-empty {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+    padding: 55px 24px;
+
+    background: var(--surface);
+
+    border: 1px dashed var(--upload-border);
+    border-radius: 20px;
+
+    text-align: center;
+}
+
+.cv-library-empty svg {
+    color: var(--accent);
+}
+
+.cv-library-empty h3 {
+    color: var(--ink);
+
+    font-family: var(--serif);
+    font-size: 1.9rem;
+    font-weight: 400;
+}
+
+.cv-library-empty p {
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+/* Pagination */
+
+.cv-pagination {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+
+    align-items: center;
+    gap: 12px;
+
+    padding: 18px 24px;
+
+    border-top: 1px solid var(--rule);
+}
+
+.cv-pagination>div:last-child {
+    text-align: right;
+}
+
+.cv-page-number {
+    color: var(--muted);
+
+    font-family: var(--mono);
+    font-size: 0.85rem;
+}
+
+.cv-page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 9px 16px;
+
+    background: var(--wash);
+    color: var(--accent);
+
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.cv-page-link:hover {
+    background: var(--button-bg);
+    color: var(--button-text);
+}
+
+.cv-page-link:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Animations */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .cv-library-card {
+        animation: cardAppear 0.4s ease;
+    }
+
+    .cv-file-table tbody tr,
+    .cv-type-badge,
+    .cv-page-link {
+
+        transition:
+            background-color 0.2s ease,
+            color 0.2s ease,
+            transform 0.2s ease;
+    }
+
+    .cv-file-table tbody tr:hover .cv-type-badge {
+        transform: translateY(-2px);
+    }
+
+    .cv-page-link:hover {
+        transform: translateY(-2px);
+    }
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 650px) {
+
+    .cv-library {
+        margin-top: 28px;
+    }
+
+    .cv-library-header h2 {
+        font-size: 1.2rem;
+    }
+
+    .cv-encryption-label {
+        font-size: 0.68rem;
+        padding: 7px 10px;
+    }
+
+    .cv-file-table th {
+        padding: 15px 14px;
+        font-size: 0.72rem;
+    }
+
+    .cv-file-table td {
+        padding: 16px 14px;
+    }
+
+    .cv-file-identity {
+        gap: 10px;
+        min-width: 165px;
+    }
+
+    .cv-file-name {
+        font-size: 0.87rem;
+    }
+
+    .cv-type-badge {
+        width: 42px;
+        height: 38px;
+        font-size: 0.7rem;
+    }
+
+    .cv-file-size,
+    .cv-file-date {
+        font-size: 0.78rem;
+    }
+
+    .cv-pagination {
+        padding: 15px 12px;
+        gap: 6px;
+    }
+
+    .cv-page-link {
+        padding: 8px 10px;
+        font-size: 0.78rem;
+    }
+
+    .cv-page-number {
+        font-size: 0.76rem;
+    }
+}
+
+/* ==========================================
+   DAY 7 - TYPOGRAPHY REDESIGN
+   Manrope + Source Sans 3
+   ========================================== */
+
+
+/* Manrope */
+
+@font-face {
+    font-family: "Manrope";
+
+    src: url("../Fonts/Manrope/Manrope.ttf") format("truetype");
+
+    font-weight: 200 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* Source Sans 3 */
+
+@font-face {
+    font-family: "Source Sans 3";
+
+    src: url("../Fonts/SourceSans3/SourceSans3.ttf") format("truetype");
+
+    font-weight: 200 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* Font Variables */
+
+:root {
+
+    --heading-font:
+        "Manrope",
+        "Segoe UI",
+        sans-serif;
+
+    --body-font:
+        "Source Sans 3",
+        "Segoe UI",
+        sans-serif;
+
+    --mono: var(--body-font);
+
+    --serif: var(--heading-font);
+}
+
+
+/* Global Typography */
+
+.cv-shell {
+
+    font-family: var(--body-font);
+
+    font-size: 16px;
+    font-weight: 400;
+
+    line-height: 1.6;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* Navigation */
+
+.cv-brand {
+
+    font-family: var(--heading-font);
+
+    font-size: 1.35rem;
+    font-weight: 800;
+
+    letter-spacing: -0.045em;
+}
+
+.cv-brand b {
+
+    font-weight: 800;
+}
+
+.cv-handle {
+
+    font-family: var(--body-font);
+
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.cv-avatar {
+
+    font-family: var(--heading-font);
+
+    font-weight: 700;
+    font-size: 0.88rem;
+}
+
+.cv-shell button {
+
+    font-family: var(--body-font);
+
+    font-size: 0.98rem;
+    font-weight: 600;
+}
+
+
+/* Welcome Banner */
+
+.cv-kicker {
+
+    font-family: var(--heading-font);
+
+    font-size: 0.78rem;
+    font-weight: 700;
+
+    letter-spacing: 0.12em;
+}
+
+.cv-welcome h1 {
+
+    font-family: var(--heading-font);
+
+    font-size: clamp(2rem, 3.7vw, 3.1rem);
+
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    letter-spacing: -0.045em;
+}
+
+.cv-name {
+
+    font-family: var(--heading-font);
+
+    color: var(--accent);
+
+    font-weight: 700;
+    font-style: normal;
+}
+
+.cv-caption {
+
+    font-family: var(--body-font);
+
+    font-size: 1.08rem;
+    font-weight: 400;
+
+    letter-spacing: 0;
+}
+
+
+/* Section Headings */
+
+#files-title,
+.cv-library-header h2 {
+
+    font-family: var(--heading-font);
+
+    font-size: 1.35rem;
+    font-weight: 700;
+
+    letter-spacing: -0.035em;
+}
+
+
+/* Upload Card */
+
+.cv-upload-card h3 {
+
+    font-family: var(--heading-font);
+
+    font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+
+    font-weight: 700;
+
+    line-height: 1.25;
+
+    letter-spacing: -0.04em;
+}
+
+.cv-upload-description {
+
+    font-family: var(--body-font);
+
+    font-size: 1.05rem;
+    font-weight: 400;
+
+    line-height: 1.65;
+
+    color: var(--muted);
+}
+
+.cv-upload-form label {
+
+    font-family: var(--body-font);
+
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.cv-file-input {
+
+    font-family: var(--body-font);
+
+    font-size: 0.98rem;
+    font-weight: 400;
+}
+
+.cv-file-input::file-selector-button {
+
+    font-family: var(--body-font);
+
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.cv-upload-help {
+
+    font-family: var(--body-font);
+
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+.cv-shell .cv-upload-button {
+
+    font-family: var(--heading-font);
+
+    font-size: 0.98rem;
+    font-weight: 700;
+
+    letter-spacing: -0.01em;
+
+    border-radius: 12px;
+}
+
+.cv-shell .cv-upload-message {
+
+    font-family: var(--body-font);
+
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+
+/* Encryption Label */
+
+.cv-encryption-label {
+
+    font-family: var(--heading-font);
+
+    font-size: 0.76rem;
+    font-weight: 700;
+
+    letter-spacing: 0.015em;
+
+    padding: 7px 13px;
+}
+
+
+/* File Table */
+
+.cv-library-card {
+
+    border-radius: 16px;
+
+    box-shadow: var(--shadow);
+}
+
+.cv-file-table {
+
+    font-family: var(--body-font);
+}
+
+.cv-file-table th {
+
+    padding: 15px 24px;
+
+    font-family: var(--body-font);
+
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    text-transform: none;
+
+    letter-spacing: 0;
+
+    color: var(--muted);
+}
+
+.cv-file-table td {
+
+    padding: 15px 24px;
+
+    font-family: var(--body-font);
+
+    vertical-align: middle;
+}
+
+
+/* File Names */
+
+.cv-file-name {
+
+    font-family: var(--body-font);
+
+    font-weight: 600;
+    font-size: 1rem;
+
+    letter-spacing: -0.01em;
+
+    color: var(--ink);
+}
+
+.cv-file-identity {
+
+    gap: 13px;
+}
+
+
+/* Compact File Type Badges */
+
+.cv-type-badge {
+
+    width: 44px;
+    height: 36px;
+
+    border-radius: 9px;
+
+    font-family: var(--heading-font);
+
+    font-size: 0.72rem;
+    font-weight: 700;
+
+    letter-spacing: 0.02em;
+}
+
+
+/* File Sizes */
+
+.cv-file-table .cv-file-size {
+
+    font-family: var(--body-font);
+
+    font-size: 0.98rem;
+    font-weight: 400;
+
+    font-variant-numeric: tabular-nums;
+
+    color: var(--muted);
+
+    white-space: nowrap;
+}
+
+
+/* Upload Dates */
+
+.cv-file-table .cv-file-date {
+
+    font-family: var(--body-font);
+
+    font-size: 0.98rem;
+    font-weight: 400;
+
+    font-variant-numeric: tabular-nums;
+
+    color: var(--muted);
+
+    white-space: nowrap;
+}
+
+
+/* Empty Vault */
+
+.cv-library-empty h3 {
+
+    font-family: var(--heading-font);
+
+    font-weight: 600;
+    font-size: 1.6rem;
+
+    letter-spacing: -0.035em;
+}
+
+.cv-library-empty p {
+
+    font-family: var(--body-font);
+
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+
+/* Pagination */
+
+.cv-page-number {
+
+    font-family: var(--body-font);
+
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.cv-page-link {
+
+    font-family: var(--body-font);
+
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+
+/* Hide pagination when only one page exists */
+
+.cv-pagination:not(:has(a)) {
+
+    display: none;
+}
+
+
+/* Footer */
+
+.cv-foot {
+
+    font-family: var(--body-font);
+
+    font-size: 0.92rem;
+    font-weight: 400;
+}
+
+
+/* Mobile Typography */
+
+@media (max-width: 650px) {
+
+    .cv-brand {
+
+        font-size: 1.08rem;
+    }
+
+    .cv-welcome h1 {
+
+        font-size: 1.9rem;
+    }
+
+    .cv-caption {
+
+        font-size: 0.98rem;
+    }
+
+    .cv-upload-card h3 {
+
+        font-size: 1.5rem;
+    }
+
+    .cv-upload-description {
+
+        font-size: 0.95rem;
+    }
+
+    .cv-file-table th {
+
+        padding: 13px 14px;
+
+        font-size: 0.86rem;
+    }
+
+    .cv-file-table td {
+
+        padding: 14px;
+    }
+
+    .cv-file-name {
+
+        font-size: 0.92rem;
+    }
+
+    .cv-file-table .cv-file-size,
+    .cv-file-table .cv-file-date {
+
+        font-size: 0.88rem;
+    }
+
+    .cv-type-badge {
+
+        width: 40px;
+        height: 33px;
+
+        font-size: 0.68rem;
+    }
+
+    .cv-shell .cv-upload-button {
+
+        font-size: 0.9rem;
+    }
+
+    .cv-foot {
+
+        font-size: 0.82rem;
+    }
+}
+
+/* ==========================================
+   ELEGANT PERSONALIZED GREETING
+   ========================================== */
+
+
+/* Welcome Content */
+
+.cv-welcome .cv-copy {
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 18px;
+
+    position: relative;
+    z-index: 1;
+}
+
+
+/* Small Heading */
+
+.cv-welcome .cv-kicker {
+
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    font-family: var(--heading-font);
+
+    font-size: 0.72rem;
+    font-weight: 600;
+
+    letter-spacing: 0.22em;
+
+    text-transform: uppercase;
+
+    color: var(--accent);
+
+    opacity: 0.9;
+}
+
+
+/* Golden Accent Line */
+
+.cv-welcome .cv-kicker::before {
+
+    content: "";
+
+    width: 36px;
+    height: 2px;
+
+    border-radius: 10px;
+
+    background: linear-gradient(90deg,
+            var(--gold),
+            transparent);
+}
+
+
+/* Main Greeting */
+
+.cv-welcome h1 {
+
+    display: block;
+
+    margin: 0;
+
+    max-width: 100%;
+
+    font-family: var(--heading-font);
+
+    font-size: clamp(2rem, 3.4vw, 2.95rem);
+
+    font-weight: 500;
+
+    line-height: 1.25;
+
+    letter-spacing: -0.035em;
+
+    color: var(--ink);
+
+    overflow-wrap: anywhere;
+}
+
+
+/* Good Morning / Afternoon / Evening */
+
+.cv-welcome #salutation {
+
+    font-family: var(--heading-font);
+
+    font-weight: 500;
+
+    color: var(--ink);
+}
+
+
+/* Personalized Username */
+
+.cv-welcome .cv-name {
+
+    display: inline-block;
+
+    position: relative;
+
+    max-width: 100%;
+
+    font-family: var(--heading-font);
+
+    font-weight: 700;
+
+    font-style: normal;
+
+    letter-spacing: -0.035em;
+
+    color: var(--accent);
+
+    overflow-wrap: anywhere;
+
+    padding-bottom: 5px;
+}
+
+
+/* Curved Golden Underline */
+
+.cv-welcome .cv-name::after {
+
+    content: "";
+
+    position: absolute;
+
+    bottom: -5px;
+    left: 2%;
+
+    width: 96%;
+    height: 10px;
+
+    border-top: 2px solid var(--gold);
+
+    border-radius: 50%;
+
+    transform: rotate(-3deg);
+
+    opacity: 0.8;
+
+    pointer-events: none;
+}
+
+
+/* Subtitle */
+
+.cv-welcome .cv-caption {
+
+    font-family: var(--body-font);
+
+    font-size: 1.08rem;
+
+    font-weight: 400;
+
+    line-height: 1.6;
+
+    letter-spacing: 0.01em;
+
+    color: var(--muted);
+
+    margin-top: 2px;
+}
+
+
+/* Dark Mode Username */
+
+:root[data-theme="dark"] .cv-welcome .cv-name {
+
+    color: #72dfca;
+}
+
+
+/* Light Mode Username */
+
+:root[data-theme="light"] .cv-welcome .cv-name {
+
+    color: #11685d;
+}
+
+
+/* Elegant Entrance Animation */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .cv-welcome .cv-kicker {
+
+        animation: greetingReveal 0.5s ease both;
+    }
+
+    .cv-welcome h1 {
+
+        animation: greetingReveal 0.65s ease 0.08s both;
+    }
+
+    .cv-welcome .cv-caption {
+
+        animation: greetingReveal 0.7s ease 0.16s both;
+    }
+
+    .cv-welcome .cv-name::after {
+
+        transform-origin: left;
+
+        animation: underlineReveal 0.8s ease 0.55s both;
+    }
+}
+
+
+/* Text Animation */
+
+@keyframes greetingReveal {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(10px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+}
+
+
+/* Underline Animation */
+
+@keyframes underlineReveal {
+
+    from {
+
+        transform: rotate(-3deg) scaleX(0);
+    }
+
+    to {
+
+        transform: rotate(-3deg) scaleX(1);
+    }
+}
+
+
+/* Mobile Responsive Design */
+
+@media (max-width: 560px) {
+
+    .cv-welcome .cv-copy {
+
+        align-items: center;
+
+        text-align: center;
+
+        gap: 14px;
+    }
+
+    .cv-welcome .cv-kicker {
+
+        font-size: 0.68rem;
+
+        letter-spacing: 0.18em;
+    }
+
+    .cv-welcome .cv-kicker::before {
+
+        display: none;
+    }
+
+    .cv-welcome h1 {
+
+        font-size: 1.85rem;
+
+        line-height: 1.35;
+    }
+
+    .cv-welcome .cv-caption {
+
+        font-size: 0.98rem;
+    }
+
+    .cv-welcome .cv-name::after {
+
+        height: 8px;
+    }
+}
+
+.cv-welcome .cv-caption {
+    font-family: var(--body-font);
+    font-size: 1.15rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+}
+
+.cv-welcome .cv-caption span {
+    color: var(--accent);
+    font-weight: 600;
+    font-style: italic;
+}
+
+/* ==========================================
+   DAY 7 — SECURE FILE DOWNLOAD
+   ========================================== */
+
+
+/* ==========================================
+   1. DOWNLOAD THEME VARIABLES
+   ========================================== */
+
+:root {
+
+    --download-bg: #edf5f0;
+
+    --download-color: #105e57;
+
+    --download-border: #c5ded2;
+
+    --download-hover-bg: #105e57;
+
+    --download-hover-color: #ffffff;
+
+    --download-hover-border: #105e57;
+
+    --download-shadow:
+        0 5px 14px rgba(16, 94, 87, 0.14);
+}
+
+
+/* Dark Mode */
+
+:root[data-theme="dark"] {
+
+    --download-bg: #14383a;
+
+    --download-color: #65e0ca;
+
+    --download-border: #295c59;
+
+    --download-hover-bg: #65e0ca;
+
+    --download-hover-color: #082528;
+
+    --download-hover-border: #65e0ca;
+
+    --download-shadow:
+        0 5px 16px rgba(45, 212, 191, 0.14);
+}
+
+
+/* ==========================================
+   2. FILE TABLE IMPROVEMENTS
+   ========================================== */
+
+.cv-file-table {
+
+    width: 100%;
+
+    table-layout: auto;
+}
+
+
+.cv-file-table th,
+.cv-file-table td {
+
+    vertical-align: middle;
+}
+
+
+.cv-file-table .cv-action-heading {
+
+    text-align: center;
+
+    white-space: nowrap;
+}
+
+
+.cv-file-table .cv-file-actions {
+
+    width: 1%;
+
+    text-align: center;
+
+    white-space: nowrap;
+
+    padding-top: 13px;
+
+    padding-bottom: 13px;
+}
+
+
+/* ==========================================
+   3. FILE NAME AND DETAILS
+   ========================================== */
+
+.cv-file-identity {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    min-width: 0;
+}
+
+
+.cv-file-details {
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    gap: 3px;
+
+    min-width: 0;
+}
+
+
+.cv-file-details .cv-file-name {
+
+    display: block;
+
+    color: var(--ink);
+
+    font-family: var(--body-font);
+
+    font-size: 1rem;
+
+    font-weight: 600;
+
+    line-height: 1.45;
+
+    letter-spacing: -0.01em;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* Mobile metadata hidden on desktop */
+
+.cv-mobile-meta {
+
+    display: none;
+}
+
+
+/* ==========================================
+   4. DOWNLOAD BUTTON
+   ========================================== */
+
+.cv-download-button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 42px;
+
+    padding: 9px 17px;
+
+    border: 1px solid var(--download-border);
+
+    border-radius: 11px;
+
+    background-color: var(--download-bg);
+
+    color: var(--download-color);
+
+    font-family: var(--body-font);
+
+    font-size: 0.96rem;
+
+    font-weight: 600;
+
+    line-height: 1.3;
+
+    letter-spacing: -0.01em;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    user-select: none;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* Prevent visited links turning purple */
+
+.cv-download-button:visited {
+
+    color: var(--download-color);
+}
+
+
+/* ==========================================
+   5. DOWNLOAD ICON
+   ========================================== */
+
+.cv-download-icon {
+
+    display: block;
+
+    width: 19px;
+
+    height: 19px;
+
+    flex-shrink: 0;
+
+    color: inherit;
+
+    stroke-width: 1.8;
+}
+
+
+.cv-download-label {
+
+    display: inline-block;
+
+    line-height: 1.3;
+}
+
+
+/* ==========================================
+   6. BUTTON HOVER EFFECT
+   ========================================== */
+
+@media (hover: hover) {
+
+    .cv-download-button:hover {
+
+        background-color: var(--download-hover-bg);
+
+        color: var(--download-hover-color);
+
+        border-color: var(--download-hover-border);
+
+        box-shadow: var(--download-shadow);
+
+        text-decoration: none;
+    }
+}
+
+
+/* ==========================================
+   7. KEYBOARD ACCESSIBILITY
+   ========================================== */
+
+.cv-download-button:focus-visible {
+
+    outline: 3px solid var(--accent);
+
+    outline-offset: 4px;
+
+    border-radius: 11px;
+}
+
+
+/* Screen reader-only text */
+
+.cv-sr-only {
+
+    position: absolute;
+
+    width: 1px;
+
+    height: 1px;
+
+    padding: 0;
+
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip-path: inset(50%);
+
+    white-space: nowrap;
+
+    border: 0;
+}
+
+
+/* ==========================================
+   8. BUTTON ANIMATIONS
+   ========================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .cv-download-button {
+
+        transition:
+            background-color 0.22s ease,
+            color 0.22s ease,
+            border-color 0.22s ease,
+            box-shadow 0.22s ease,
+            transform 0.22s ease;
+    }
+
+
+    .cv-download-icon {
+
+        transition: transform 0.22s ease;
+    }
+
+
+    .cv-download-button:active {
+
+        transform: scale(0.97);
+    }
+}
+
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+
+    .cv-download-button:hover {
+
+        transform: translateY(-2px);
+    }
+
+
+    .cv-download-button:hover .cv-download-icon {
+
+        transform: translateY(2px);
+    }
+}
+
+
+/* ==========================================
+   9. TABLET RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 950px) {
+
+    .cv-file-table th,
+    .cv-file-table td {
+
+        padding-left: 16px;
+
+        padding-right: 16px;
+    }
+
+
+    .cv-download-button {
+
+        padding: 9px 13px;
+
+        gap: 7px;
+
+        font-size: 0.92rem;
+    }
+
+
+    .cv-download-icon {
+
+        width: 18px;
+
+        height: 18px;
+    }
+}
+
+
+/* ==========================================
+   10. COMPACT FILE LIST
+   ========================================== */
+
+@media (max-width: 800px) {
+
+    .cv-file-table {
+
+        table-layout: fixed;
+    }
+
+
+    /* Hide separate metadata columns */
+
+    .cv-file-table .cv-size-heading,
+    .cv-file-table .cv-date-heading,
+    .cv-file-table .cv-file-size,
+    .cv-file-table .cv-file-date {
+
+        display: none;
+    }
+
+
+    .cv-file-table .cv-action-heading,
+    .cv-file-table .cv-file-actions {
+
+        width: 155px;
+    }
+
+
+    .cv-file-identity {
+
+        min-width: 0;
+
+        gap: 11px;
+    }
+
+
+    /* Show file size and date below filename */
+
+    .cv-mobile-meta {
+
+        display: block;
+
+        margin-top: 3px;
+
+        font-family: var(--body-font);
+
+        font-size: 0.82rem;
+
+        font-weight: 400;
+
+        line-height: 1.45;
+
+        color: var(--muted);
+
+        overflow-wrap: anywhere;
+    }
+
+
+    .cv-mobile-meta span {
+
+        margin-inline: 3px;
+    }
+
+
+    .cv-file-details .cv-file-name {
+
+        font-size: 0.96rem;
+    }
+}
+
+
+/* ==========================================
+   11. MOBILE RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 560px) {
+
+    .cv-library-header {
+
+        gap: 10px;
+
+        flex-wrap: wrap;
+    }
+
+
+    .cv-file-table th,
+    .cv-file-table td {
+
+        padding: 14px 12px;
+    }
+
+
+    .cv-file-table .cv-action-heading,
+    .cv-file-table .cv-file-actions {
+
+        width: 76px;
+
+        text-align: center;
+    }
+
+
+    .cv-file-identity {
+
+        min-width: 0;
+
+        gap: 10px;
+    }
+
+
+    .cv-file-details .cv-file-name {
+
+        font-size: 0.93rem;
+
+        line-height: 1.4;
+    }
+
+
+    .cv-mobile-meta {
+
+        font-size: 0.78rem;
+    }
+
+
+    .cv-type-badge {
+
+        width: 38px;
+
+        height: 34px;
+
+        font-size: 0.65rem;
+
+        border-radius: 8px;
+    }
+
+
+    /* Compact download button */
+
+    .cv-download-button {
+
+        width: 44px;
+
+        height: 44px;
+
+        min-height: 44px;
+
+        padding: 0;
+
+        gap: 0;
+
+        border-radius: 12px;
+    }
+
+
+    .cv-download-icon {
+
+        width: 20px;
+
+        height: 20px;
+    }
+
+
+    /* Keep accessible name while hiding visible text */
+
+    .cv-download-label {
+
+        position: absolute;
+
+        width: 1px;
+
+        height: 1px;
+
+        padding: 0;
+
+        margin: -1px;
+
+        overflow: hidden;
+
+        clip-path: inset(50%);
+
+        white-space: nowrap;
+
+        border: 0;
+    }
+}
+
+
+/* ==========================================
+   12. SMALL MOBILE SCREENS
+   ========================================== */
+
+@media (max-width: 360px) {
+
+    .cv-file-table th,
+    .cv-file-table td {
+
+        padding-left: 9px;
+
+        padding-right: 9px;
+    }
+
+
+    .cv-file-table .cv-action-heading,
+    .cv-file-table .cv-file-actions {
+
+        width: 66px;
+    }
+
+
+    .cv-file-identity {
+
+        gap: 8px;
+    }
+
+
+    .cv-file-details .cv-file-name {
+
+        font-size: 0.88rem;
+    }
+
+
+    .cv-mobile-meta {
+
+        font-size: 0.74rem;
+    }
+}
+
+/* ==========================================
+   DAY 7 — SECURE FILE DELETION
+   ========================================== */
+
+
+/* ==========================================
+   1. LIGHT MODE COLOUR PALETTE
+   ========================================== */
+
+:root {
+
+    --delete-gradient:
+        linear-gradient(
+            125deg,
+            #682cc2 0%,
+            #ad165e 50%,
+            #c92b40 100%
+        );
+
+    --delete-text: #ffffff;
+
+    --delete-shadow:
+        0 4px 12px rgba(173, 22, 94, 0.16);
+
+    --delete-hover-shadow:
+        0 8px 22px rgba(173, 22, 94, 0.25);
+
+    --delete-soft-bg: #fce8ef;
+
+    --delete-icon-color: #b52259;
+
+    --delete-dialog-bg: #fffefa;
+
+    --delete-backdrop: rgba(10, 35, 37, 0.48);
+}
+
+
+/* ==========================================
+   2. DARK MODE COLOUR PALETTE
+   ========================================== */
+
+:root[data-theme="dark"] {
+
+    --delete-gradient:
+        linear-gradient(
+            125deg,
+            #c5a2ff 0%,
+            #ff91c2 50%,
+            #ff9674 100%
+        );
+
+    --delete-text: #280f29;
+
+    --delete-shadow:
+        0 4px 14px rgba(255, 145, 194, 0.10);
+
+    --delete-hover-shadow:
+        0 8px 24px rgba(255, 145, 194, 0.22);
+
+    --delete-soft-bg: #432b40;
+
+    --delete-icon-color: #ff9fc8;
+
+    --delete-dialog-bg: #102e32;
+
+    --delete-backdrop: rgba(2, 12, 16, 0.72);
+}
+
+
+/* ==========================================
+   3. FILE ACTIONS ALIGNMENT
+   ========================================== */
+
+.cv-file-table .cv-file-actions {
+
+    white-space: nowrap;
+
+    vertical-align: middle;
+}
+
+
+.cv-file-actions .cv-download-button {
+
+    vertical-align: middle;
+}
+
+
+.cv-file-actions .cv-delete-button {
+
+    margin-left: 8px;
+
+    vertical-align: middle;
+}
+
+
+/* ==========================================
+   4. GRADIENT DELETE BUTTON
+   ========================================== */
+
+.cv-shell .cv-delete-button,
+.cv-shell .cv-confirm-delete {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 42px;
+
+    padding: 9px 17px;
+
+    border: 1px solid transparent;
+
+    border-radius: 11px;
+
+    background: var(--delete-gradient);
+
+    background-size: 145% 145%;
+
+    background-position: 20% 50%;
+
+    color: var(--delete-text);
+
+    font-family: var(--body-font);
+
+    font-size: 0.96rem;
+
+    font-weight: 600;
+
+    line-height: 1.3;
+
+    letter-spacing: -0.01em;
+
+    box-shadow: var(--delete-shadow);
+
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    user-select: none;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* ==========================================
+   5. DELETE BUTTON ICON
+   ========================================== */
+
+.cv-delete-icon {
+
+    display: block;
+
+    width: 19px;
+
+    height: 19px;
+
+    flex-shrink: 0;
+
+    color: inherit;
+}
+
+
+.cv-trash-lid {
+
+    transform-box: fill-box;
+
+    transform-origin: right bottom;
+}
+
+
+/* ==========================================
+   6. HOVER EFFECT
+   ========================================== */
+
+.cv-shell .cv-delete-button:hover,
+.cv-shell .cv-confirm-delete:hover {
+
+    background: var(--delete-gradient);
+
+    background-size: 145% 145%;
+
+    background-position: 100% 50%;
+
+    color: var(--delete-text);
+
+    box-shadow: var(--delete-hover-shadow);
+}
+
+
+/* ==========================================
+   7. KEYBOARD ACCESSIBILITY
+   ========================================== */
+
+.cv-shell .cv-delete-button:focus-visible,
+.cv-shell .cv-confirm-delete:focus-visible {
+
+    outline: 3px solid var(--delete-icon-color);
+
+    outline-offset: 4px;
+}
+
+
+/* ==========================================
+   8. DELETE CONFIRMATION DIALOG
+   ========================================== */
+
+.cv-delete-dialog {
+
+    position: fixed;
+
+    inset: 0;
+
+    margin: auto;
+
+    width: min(92%, 430px);
+
+    max-height: 90dvh;
+
+    overflow-y: auto;
+
+    padding: 36px 32px;
+
+    background: var(--delete-dialog-bg);
+
+    color: var(--ink);
+
+    border: 1px solid var(--rule);
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, 0.25);
+
+    text-align: center;
+}
+
+
+.cv-delete-dialog::backdrop {
+
+    background: var(--delete-backdrop);
+
+    backdrop-filter: blur(8px);
+
+    -webkit-backdrop-filter: blur(8px);
+}
+
+
+/* ==========================================
+   9. DELETE SYMBOL
+   ========================================== */
+
+.cv-delete-symbol {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 74px;
+
+    height: 74px;
+
+    margin: 0 auto 22px;
+
+    border-radius: 22px;
+
+    background: var(--delete-soft-bg);
+
+    color: var(--delete-icon-color);
+}
+
+
+/* ==========================================
+   10. DIALOG TYPOGRAPHY
+   ========================================== */
+
+.cv-delete-dialog #delete-title {
+
+    margin-bottom: 14px;
+
+    font-family: var(--heading-font);
+
+    font-size: 1.75rem;
+
+    font-weight: 700;
+
+    line-height: 1.25;
+
+    letter-spacing: -0.045em;
+
+    color: var(--ink);
+}
+
+
+.cv-delete-dialog .cv-delete-filename {
+
+    margin-bottom: 16px;
+
+    font-family: var(--body-font);
+
+    font-size: 1.07rem;
+
+    font-weight: 600;
+
+    color: var(--accent);
+
+    overflow-wrap: anywhere;
+}
+
+
+.cv-delete-dialog #delete-description {
+
+    font-family: var(--body-font);
+
+    font-size: 0.98rem;
+
+    line-height: 1.65;
+
+    color: var(--muted);
+}
+
+
+/* ==========================================
+   11. CONFIRMATION ACTIONS
+   ========================================== */
+
+.cv-dialog-actions {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 14px;
+
+    margin-top: 28px;
+}
+
+
+.cv-shell .cv-cancel-button {
+
+    min-height: 46px;
+
+    padding: 11px 18px;
+
+    border: 1px solid var(--rule);
+
+    border-radius: 12px;
+
+    background: var(--wash);
+
+    color: var(--ink);
+
+    font-family: var(--body-font);
+
+    font-size: 1rem;
+
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+.cv-shell .cv-cancel-button:hover {
+
+    background: var(--surface);
+
+    color: var(--accent);
+
+    border-color: var(--accent);
+}
+
+
+.cv-shell .cv-confirm-delete {
+
+    min-height: 46px;
+
+    border-radius: 12px;
+
+    font-size: 1rem;
+}
+
+
+.cv-shell .cv-confirm-delete:disabled {
+
+    opacity: 0.65;
+
+    cursor: wait;
+}
+
+
+/* ==========================================
+   12. ANIMATIONS
+   ========================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .cv-shell .cv-delete-button,
+    .cv-shell .cv-confirm-delete,
+    .cv-shell .cv-cancel-button {
+
+        transition:
+            transform 0.22s ease,
+            box-shadow 0.22s ease,
+            background-position 0.35s ease,
+            border-color 0.22s ease;
+    }
+
+
+    .cv-trash-lid {
+
+        transition: transform 0.25s ease;
+    }
+
+
+    .cv-shell .cv-delete-button:hover {
+
+        transform: translateY(-2px);
+    }
+
+
+    .cv-delete-button:hover .cv-trash-lid {
+
+        transform: translateY(-2px) rotate(12deg);
+    }
+
+
+    .cv-shell .cv-delete-button:active,
+    .cv-shell .cv-confirm-delete:active {
+
+        transform: scale(0.97);
+    }
+
+
+    .cv-delete-dialog[open] {
+
+        animation: deleteDialogAppear 0.28s ease-out;
+    }
+
+
+    .cv-delete-dialog[open]::backdrop {
+
+        animation: deleteBackdropAppear 0.25s ease-out;
+    }
+}
+
+
+@keyframes deleteDialogAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(14px) scale(0.96);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+@keyframes deleteBackdropAppear {
+
+    from {
+
+        opacity: 0;
+    }
+
+    to {
+
+        opacity: 1;
+    }
+}
+
+
+/* ==========================================
+   13. TABLET RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 1050px) {
+
+    .cv-file-table th,
+    .cv-file-table td {
+
+        padding-inline: 14px;
+    }
+
+
+    .cv-shell .cv-delete-button {
+
+        padding: 9px 13px;
+
+        font-size: 0.92rem;
+    }
+}
+
+
+@media (max-width: 800px) {
+
+    .cv-file-table .cv-action-heading,
+    .cv-file-table .cv-file-actions {
+
+        width: 270px;
+    }
+}
+
+
+/* ==========================================
+   14. MOBILE RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 650px) {
+
+    .cv-file-table .cv-action-heading,
+    .cv-file-table .cv-file-actions {
+
+        width: 124px;
+
+        padding-inline: 8px;
+    }
+
+
+    .cv-shell .cv-delete-button,
+    .cv-file-actions .cv-download-button {
+
+        width: 44px;
+
+        height: 44px;
+
+        min-height: 44px;
+
+        padding: 0;
+
+        gap: 0;
+
+        border-radius: 12px;
+    }
+
+
+    .cv-file-actions .cv-delete-button {
+
+        margin-left: 5px;
+    }
+
+
+    .cv-delete-label,
+    .cv-download-label {
+
+        position: absolute;
+
+        width: 1px;
+
+        height: 1px;
+
+        padding: 0;
+
+        margin: -1px;
+
+        overflow: hidden;
+
+        clip-path: inset(50%);
+
+        white-space: nowrap;
+
+        border: 0;
+    }
+
+
+    .cv-delete-icon {
+
+        width: 20px;
+
+        height: 20px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .cv-delete-dialog {
+
+        padding: 28px 20px;
+
+        border-radius: 20px;
+    }
+
+
+    .cv-delete-dialog #delete-title {
+
+        font-size: 1.5rem;
+    }
+
+
+    .cv-dialog-actions {
+
+        gap: 10px;
+    }
+
+
+    .cv-shell .cv-cancel-button,
+    .cv-shell .cv-confirm-delete {
+
+        padding: 10px 12px;
+
+        font-size: 0.95rem;
     }
 }

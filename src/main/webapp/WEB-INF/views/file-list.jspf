@@ -1,0 +1,436 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+
+<section class="cv-library"
+         aria-labelledby="library-title">
+
+    <!-- Section heading -->
+
+    <div class="cv-library-header">
+
+        <h2 id="library-title">
+            My Files
+        </h2>
+
+        <span class="cv-encryption-label">
+
+            <svg viewBox="0 0 24 24"
+                 width="16"
+                 height="16"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <rect x="5"
+                      y="10"
+                      width="14"
+                      height="11"
+                      rx="2"/>
+
+                <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+
+                <path d="M12 14v3"/>
+
+            </svg>
+
+            AES-256-GCM
+
+        </span>
+
+    </div>
+
+    <c:choose>
+
+        <%-- Empty vault --%>
+
+        <c:when test="${empty requestScope.files}">
+
+            <div class="cv-library-empty">
+
+                <svg viewBox="0 0 24 24"
+                     width="52"
+                     height="52"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.4"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M3 7V5a2 2 0 0 1 2-2h5l2 3h7
+                             a2 2 0 0 1 2 2v2"/>
+
+                    <path d="M3 7h18l-2 13H5L3 7Z"/>
+
+                </svg>
+
+                <h3>Your vault is empty</h3>
+
+                <p>
+                    Upload your first file to get started.
+                </p>
+
+            </div>
+
+        </c:when>
+
+        <%-- Display uploaded files --%>
+
+        <c:otherwise>
+
+            <div class="cv-library-card">
+
+                <div class="cv-table-wrapper">
+
+                    <table class="cv-file-table"
+                           aria-labelledby="library-title">
+
+                        <thead>
+
+                            <tr>
+
+                                <th scope="col">
+                                    File name
+                                </th>
+
+                                <th scope="col"
+                                    class="cv-size-heading">
+                                    Size
+                                </th>
+
+                                <th scope="col"
+                                    class="cv-date-heading">
+                                    Uploaded
+                                </th>
+
+                                <th scope="col"
+                                    class="cv-action-heading">
+                                    Action
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <c:forEach
+                                var="file"
+                                items="${requestScope.files}">
+
+                                <tr>
+
+                                    <%-- File name and badge --%>
+
+                                    <td>
+
+                                        <div class="cv-file-identity">
+
+                                            <span
+                                                class="cv-type-badge"
+                                                data-type="${file.typeLabel}">
+
+                                                <c:out
+                                                    value="${file.typeLabel}"/>
+
+                                            </span>
+
+                                            <div class="cv-file-details">
+
+                                                <span class="cv-file-name">
+
+                                                    <c:out
+                                                        value="${file.fileName}"/>
+
+                                                </span>
+
+                                                <%-- Mobile file details --%>
+
+                                                <span class="cv-mobile-meta">
+
+                                                    <c:out
+                                                        value="${file.formattedSize}"/>
+
+                                                    <span aria-hidden="true">
+                                                        &middot;
+                                                    </span>
+
+                                                    <c:out
+                                                        value="${file.formattedDate}"/>
+
+                                                </span>
+
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+                                    <%-- File size --%>
+
+                                    <td class="cv-file-size">
+
+                                        <c:out
+                                            value="${file.formattedSize}"/>
+
+                                    </td>
+
+                                    <%-- Upload date --%>
+
+                                    <td class="cv-file-date">
+
+                                        <c:out
+                                            value="${file.formattedDate}"/>
+
+                                    </td>
+
+                                    <%-- Download action --%>
+
+                                    <td class="cv-file-actions">
+
+                                        <a class="cv-download-button"
+                                           href="${pageContext.request.contextPath}/download?fileId=${file.fileId}">
+
+                                            <svg
+                                                class="cv-download-icon"
+                                                viewBox="0 0 24 24"
+                                                width="19"
+                                                height="19"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                stroke-width="1.8"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                aria-hidden="true">
+
+                                                <path d="M12 3v12"/>
+
+                                                <path d="m7 10 5 5 5-5"/>
+
+                                                <path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+
+                                            </svg>
+
+                                            <span class="cv-download-label">
+                                                Download
+                                            </span>
+
+                                            <span class="cv-sr-only">
+
+                                                <c:out
+                                                    value="${file.fileName}"/>
+
+                                            </span>
+
+                                        </a>
+
+                                        <%-- Delete Button --%>
+
+<button type="button"
+        class="cv-delete-button"
+        data-file-id="${file.fileId}"
+        aria-haspopup="dialog"
+        aria-controls="delete-dialog"
+        hidden>
+
+    <svg class="cv-delete-icon"
+         viewBox="0 0 24 24"
+         width="19"
+         height="19"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.8"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true">
+
+        <g class="cv-trash-lid">
+
+            <path d="M3 6h18"/>
+
+            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+
+        </g>
+
+        <path d="M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14"/>
+
+        <path d="M10 10v7"/>
+
+        <path d="M14 10v7"/>
+
+    </svg>
+
+    <span class="cv-delete-label">
+        Delete
+    </span>
+
+    <span class="cv-sr-only">
+        <c:out value="${file.fileName}"/>
+    </span>
+
+</button>
+
+                                    </td>
+
+                                </tr>
+
+                            </c:forEach>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <%-- Pagination --%>
+
+                <c:if test="${requestScope.hasPreviousPage
+                            or requestScope.hasNextPage}">
+
+                    <nav class="cv-pagination"
+                         aria-label="File pages">
+
+                        <div>
+
+                            <c:if test="${requestScope.hasPreviousPage}">
+
+                                <a class="cv-page-link"
+                                   href="${pageContext.request.contextPath}/dashboard?page=${requestScope.currentPage - 1}#library-title">
+
+                                    &larr; Previous
+
+                                </a>
+
+                            </c:if>
+
+                        </div>
+
+                        <span class="cv-page-number">
+
+                            Page
+
+                            <c:out value="${requestScope.currentPage}"/>
+
+                        </span>
+
+                        <div>
+
+                            <c:if test="${requestScope.hasNextPage}">
+
+                                <a class="cv-page-link"
+                                   href="${pageContext.request.contextPath}/dashboard?page=${requestScope.currentPage + 1}#library-title">
+
+                                    Next &rarr;
+
+                                </a>
+
+                            </c:if>
+
+                        </div>
+
+                    </nav>
+
+                </c:if>
+
+            </div>
+
+        </c:otherwise>
+
+    </c:choose>
+
+    <%-- Delete Confirmation Dialog --%>
+
+<dialog id="delete-dialog"
+        class="cv-delete-dialog"
+        aria-labelledby="delete-title"
+        aria-describedby="delete-description delete-file-name">
+
+    <form method="post"
+          id="delete-form"
+          action="${pageContext.request.contextPath}/delete">
+
+        <%-- CSRF protection --%>
+
+        <input type="hidden"
+               name="csrfToken"
+               value="${requestScope.csrfToken}">
+
+        <%-- Selected file ID --%>
+
+        <input type="hidden"
+               name="fileId"
+               id="delete-file-id">
+
+        <div class="cv-delete-symbol">
+
+            <svg viewBox="0 0 24 24"
+                 width="34"
+                 height="34"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+
+                <path d="M3 6h18"/>
+
+                <path d="M9 6V3h6v3"/>
+
+                <path d="M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14"/>
+
+                <path d="M10 10v7"/>
+
+                <path d="M14 10v7"/>
+
+            </svg>
+
+        </div>
+
+        <h2 id="delete-title">
+            Delete this file?
+        </h2>
+
+        <p id="delete-file-name"
+           class="cv-delete-filename">
+        </p>
+
+        <p id="delete-description">
+
+            This file will be permanently removed
+            from your vault.
+
+            <br>
+
+            You cannot undo this action.
+
+        </p>
+
+        <div class="cv-dialog-actions">
+
+            <button type="button"
+                    id="cancel-delete"
+                    class="cv-cancel-button"
+                    autofocus>
+
+                Cancel
+
+            </button>
+
+            <button type="submit"
+                    id="confirm-delete"
+                    class="cv-confirm-delete">
+
+                Delete file
+
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+</section>

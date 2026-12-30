@@ -8,7 +8,9 @@ import java.io.*;
 
 @WebFilter(urlPatterns = {
         "/dashboard",
-        "/upload"
+        "/upload",
+        "/download",
+        "/delete"
 })
 public class AuthenticationFilter implements Filter {
 
@@ -16,20 +18,25 @@ public class AuthenticationFilter implements Filter {
     public void doFilter(
             ServletRequest request,
             ServletResponse response,
-            FilterChain chain) throws IOException, ServletException {
+            FilterChain chain)
+            throws IOException, ServletException {
 
         HttpServletRequest req = (HttpServletRequest) request;
 
         HttpServletResponse res = (HttpServletResponse) response;
 
+        // Prevent browser caching
         res.setHeader(
                 "Cache-Control",
                 "no-store");
 
+        // Retrieve existing session
         HttpSession session = req.getSession(false);
 
+        // Verify authentication
         if (session == null ||
-                !(session.getAttribute("userId") instanceof Long)) {
+                !(session.getAttribute("userId") instanceof Long userId) ||
+                userId <= 0) {
 
             res.sendRedirect(
                     req.getContextPath() + "/login");
@@ -37,6 +44,7 @@ public class AuthenticationFilter implements Filter {
             return;
         }
 
+        // Allow authenticated requests
         chain.doFilter(request, response);
     }
 }
