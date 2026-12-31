@@ -1,3 +1,4 @@
+
 package com.securefilevault.servlet;
 
 import com.securefilevault.service.*;
@@ -14,28 +15,40 @@ import java.util.*;
 
 @WebServlet("/register")
 public class RegisterServlet extends HttpServlet {
+
     private static final long serialVersionUID = 1L;
 
-    private static final String REGISTER_PAGE = "/WEB-INF/views/register.jsp";
+    private static final String REGISTER_PAGE =
+            "/WEB-INF/views/register.jsp";
+
     private static final SecureRandom RANDOM = new SecureRandom();
+
     private UserService userService;
+
+    private final LoginRateLimiter registrationLimiter =
+            new LoginRateLimiter();
 
     @Override
     public void init() throws ServletException {
         try {
             userService = new UserService();
         } catch (GeneralSecurityException e) {
-            throw new ServletException("Unable to initialize registration service", e);
+            throw new ServletException(
+                    "Unable to initialize registration service", e);
         }
     }
 
     @Override
-    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+    protected void doGet(HttpServletRequest request,
+                         HttpServletResponse response)
             throws ServletException, IOException {
+
         response.setHeader("Cache-Control", "no-store");
+
         HttpSession session = request.getSession();
 
-        String csrfToken = (String) session.getAttribute("registerCsrfToken");
+        String csrfToken =
+                (String) session.getAttribute("registerCsrfToken");
 
         if (csrfToken == null) {
             csrfToken = generateCsrfToken();
@@ -45,37 +58,72 @@ public class RegisterServlet extends HttpServlet {
         request.setAttribute("csrfToken", csrfToken);
 
         if ("1".equals(request.getParameter("submitted"))) {
-            request.setAttribute("message", "Registration request processed. " + "You can now try Loggin in. ");
+            request.setAttribute(
+                    "message",
+                    "Registration request processed. "
+                            + "You can now try logging in.");
         }
 
-        request.getRequestDispatcher(REGISTER_PAGE).forward(request, response);
+        request.getRequestDispatcher(REGISTER_PAGE)
+                .forward(request, response);
     }
 
     @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+    protected void doPost(HttpServletRequest request,
+                          HttpServletResponse response)
             throws ServletException, IOException {
+
         request.setCharacterEncoding("UTF-8");
         response.setHeader("Cache-Control", "no-store");
+
         HttpSession session = request.getSession(false);
         String submittedToken = request.getParameter("csrfToken");
 
         if (session == null) {
-            response.sendError(HttpServletResponse.SC_FORBIDDEN,
+            response.sendError(
+                    HttpServletResponse.SC_FORBIDDEN,
                     "Session expired. Please reopen the registration page.");
             return;
         }
 
-        String expectedToken = (String) session.getAttribute("registerCsrfToken");
+        // CSRF validation
+        String expectedToken =
+                (String) session.getAttribute("registerCsrfToken");
 
-        if (expectedToken == null || !expectedToken.equals(submittedToken)) {
-            response.sendError(HttpServletResponse.SC_FORBIDDEN, "Invalid registration request. ");
+        if (expectedToken == null
+                || !expectedToken.equals(submittedToken)) {
+
+            response.sendError(
+                    HttpServletResponse.SC_FORBIDDEN,
+                    "Invalid registration request.");
+            return;
+        }
+
+        // Registration rate limiting
+        int retryAfter = registrationLimiter.tryAcquire(
+                request.getRemoteAddr(),
+                null);
+
+        if (retryAfter > 0) {
+
+            response.setHeader(
+                    "Retry-After",
+                    Integer.toString(retryAfter));
+
+            response.sendError(
+                    429,
+                    "Too many registration attempts.");
+
             return;
         }
 
         String username = request.getParameter("username");
         String email = request.getParameter("email");
         String passwordInput = request.getParameter("password");
-        char[] password = passwordInput == null ? new char[0] : passwordInput.toCharArray();
+
+        char[] password = passwordInput == null
+                ? new char[0]
+                : passwordInput.toCharArray();
 
         try {
 

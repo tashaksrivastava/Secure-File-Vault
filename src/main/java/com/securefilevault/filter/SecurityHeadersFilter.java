@@ -5,119 +5,167 @@ import jakarta.servlet.http.*;
 
 import java.io.IOException;
 
-public final class SecurityHeadersFilter implements Filter {
+public final class SecurityHeadersFilter
+                implements Filter {
 
-    // Content Security Policy for application pages
-    private static final String PAGE_CSP = String.join("; ",
+        // Content Security Policy for application pages
+        private static final String PAGE_CSP = String.join("; ",
 
-            "default-src 'none'",
+                        "default-src 'none'",
 
-            "script-src 'self'",
+                        "script-src 'self'",
 
-            "style-src 'self'",
+                        "style-src 'self'",
 
-            "img-src 'self' data:",
+                        "img-src 'self' data:",
 
-            "font-src 'self'",
+                        "font-src 'self'",
 
-            "form-action 'self'",
+                        "form-action 'self'",
 
-            "base-uri 'none'",
+                        "base-uri 'none'",
 
-            "frame-ancestors 'none'",
+                        "frame-ancestors 'none'",
 
-            "object-src 'none'");
+                        "object-src 'none'");
 
-    // Separate policy for trusted animated SVG resources
-    private static final String ART_CSP = String.join("; ",
+        // Separate policy for trusted animated SVG resources
+        private static final String ART_CSP = String.join("; ",
 
-            "default-src 'none'",
+                        "default-src 'none'",
 
-            "style-src 'unsafe-inline'",
+                        "style-src 'unsafe-inline'",
 
-            "base-uri 'none'",
+                        "base-uri 'none'",
 
-            "form-action 'none'",
+                        "form-action 'none'",
 
-            "frame-ancestors 'none'");
+                        "frame-ancestors 'none'");
 
-    // Enable HSTS only when explicitly configured
-    private final boolean hstsEnabled =
-            Boolean.parseBoolean(
-                    System.getenv("CIPHERVAULT_HSTS"));
+        // HTTPS enforcement configuration
+        private boolean requireHttps;
 
-    @Override
-    public void doFilter(
-            ServletRequest request,
-            ServletResponse response,
-            FilterChain chain)
-            throws IOException, ServletException {
+        // HTTP Strict Transport Security configuration
+        private boolean hstsEnabled;
 
-        HttpServletRequest req =
-                (HttpServletRequest) request;
+        // Initialize security filter
+        @Override
+        public void init(FilterConfig config)
+                        throws ServletException {
 
-        HttpServletResponse res =
-                (HttpServletResponse) response;
+                ServletContext context = config.getServletContext();
 
-        // Retrieve the requested application path
-        String path = req.getServletPath();
+                // Retrieve configuration from session listener
+                Object setting = context.getAttribute(
+                                "ciphervault.requireHttps");
 
-        // Identify trusted SVG resources containing embedded CSS
-        boolean artwork =
-                req.getDispatcherType() == DispatcherType.REQUEST
-                && (path.equals("/images/circuits.svg")
-                || path.equals("/images/vault-seal-animated.svg"));
+                // Reject missing or inconsistent configuration
+                if (!(setting instanceof Boolean required)
+                                || context.getSessionCookieConfig()
+                                                .isSecure() != required) {
 
-        // Content Security Policy
-        res.setHeader(
-                "Content-Security-Policy",
-                artwork ? ART_CSP : PAGE_CSP);
+                        throw new ServletException(
+                                        "Invalid HTTPS or session cookie configuration.");
+                }
 
-        // Prevent MIME type sniffing
-        res.setHeader(
-                "X-Content-Type-Options",
-                "nosniff");
+                requireHttps = required;
 
-        // Prevent the application from being framed
-        res.setHeader(
-                "X-Frame-Options",
-                "DENY");
-
-        // Prevent browser referrer information disclosure
-        res.setHeader(
-                "Referrer-Policy",
-                "no-referrer");
-
-        // Restrict unnecessary browser permissions
-        res.setHeader(
-                "Permissions-Policy",
-                "camera=(), microphone=(), geolocation=()");
-
-        // Identify static application resources
-        boolean asset =
-                path.startsWith("/css/")
-                || path.startsWith("/js/")
-                || path.startsWith("/Fonts/")
-                || path.startsWith("/images/");
-
-        // Prevent sensitive application pages from being cached
-        if (!asset ||
-                req.getDispatcherType() == DispatcherType.ERROR) {
-
-            res.setHeader(
-                    "Cache-Control",
-                    "no-store");
+                // Enable HSTS only for configured production deployments
+                hstsEnabled = required
+                                && Boolean.parseBoolean(
+                                                System.getenv("CIPHERVAULT_HSTS"));
         }
 
-        // Enable HSTS only for configured HTTPS deployments
-        if (hstsEnabled && req.isSecure()) {
+        @Override
+        public void doFilter(
+                        ServletRequest request,
+                        ServletResponse response,
+                        FilterChain chain)
+                        throws IOException, ServletException {
 
-            res.setHeader(
-                    "Strict-Transport-Security",
-                    "max-age=300");
+                HttpServletRequest req = (HttpServletRequest) request;
+
+                HttpServletResponse res = (HttpServletResponse) response;
+
+                // Retrieve requested resource
+                String path = req.getServletPath();
+
+                // Identify error page requests
+                boolean error = req.getDispatcherType() == DispatcherType.ERROR;
+
+                // Identify trusted SVG resources
+                boolean artwork = !error
+                                && (path.equals("/images/circuits.svg")
+                                                || path.equals(
+                                                                "/images/vault-seal-animated.svg"));
+
+                // Content Security Policy
+                res.setHeader(
+                                "Content-Security-Policy",
+                                artwork ? ART_CSP : PAGE_CSP);
+
+                // Prevent MIME type sniffing
+                res.setHeader(
+                                "X-Content-Type-Options",
+                                "nosniff");
+
+                // Prevent clickjacking
+                res.setHeader(
+                                "X-Frame-Options",
+                                "DENY");
+
+                // Prevent referrer information disclosure
+                res.setHeader(
+                                "Referrer-Policy",
+                                "no-referrer");
+
+                // Restrict unnecessary browser permissions
+                res.setHeader(
+                                "Permissions-Policy",
+                                "camera=(), microphone=(), geolocation=()");
+
+                // Reject insecure production requests
+                if (requireHttps && !req.isSecure()) {
+
+                        res.setHeader(
+                                        "Cache-Control",
+                                        "no-store");
+
+                        res.setStatus(
+                                        HttpServletResponse.SC_FORBIDDEN);
+
+                        res.setContentType(
+                                        "text/plain;charset=UTF-8");
+
+                        res.getWriter().write(
+                                        "HTTPS is required.");
+
+                        return;
+                }
+
+                // HTTP Strict Transport Security
+                if (hstsEnabled && req.isSecure()) {
+
+                        res.setHeader(
+                                        "Strict-Transport-Security",
+                                        "max-age=300");
+                }
+
+                // Identify static application resources
+                boolean asset = path.startsWith("/css/")
+                                || path.startsWith("/js/")
+                                || path.startsWith("/Fonts/")
+                                || path.startsWith("/images/");
+
+                // Prevent caching of sensitive pages
+                if (!asset || error) {
+
+                        res.setHeader(
+                                        "Cache-Control",
+                                        "no-store");
+                }
+
+                // Continue processing the request
+                chain.doFilter(request, response);
         }
-
-        // Continue processing the request
-        chain.doFilter(request, response);
-    }
 }

@@ -1,42 +1,55 @@
 package com.securefilevault;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-
 import com.securefilevault.util.DatabaseConnection;
+
+import java.sql.*;
 
 public class DatabaseConnectionTest {
 
-    public static void main(String[] args) {
-
-        String sql = "SELECT COUNT(*) FROM users";
+    public static void main(String[] args)
+            throws SQLException {
 
         try (
-            Connection con = DatabaseConnection.getConnection();
-            PreparedStatement ps = con.prepareStatement(sql);
-            ResultSet rs = ps.executeQuery()
-        ) {
+                Connection con = DatabaseConnection.getConnection();
 
-            System.out.println("Database connected successfully!");
+                Statement stmt = con.createStatement()) {
 
-            System.out.println("Database Name: "
-                    + con.getCatalog());
+            // Verify TLS encryption
+            try (
+                    ResultSet rs = stmt.executeQuery(
+                            "SHOW SESSION STATUS LIKE 'Ssl_cipher'")) {
 
-            System.out.println("Database User: "
-                    + con.getMetaData().getUserName());
+                if (!rs.next()
+                        || rs.getString(2) == null
+                        || rs.getString(2).isBlank()) {
 
-            if (rs.next()) {
-                System.out.println("Total Users: "
-                        + rs.getInt(1));
+                    throw new SQLException(
+                            "No TLS cipher detected.");
+                }
+
+                System.out.println(
+                        "TLS cipher: " + rs.getString(2));
             }
 
-        } catch (SQLException e) {
+            // Verify access to the users table
+            try (
+                    ResultSet rs = stmt.executeQuery(
+                            "SELECT 1 FROM users LIMIT 1")) {
 
-            System.out.println("Database operation failed!");
-            System.out.println(e.getMessage());
+                rs.next();
+            }
 
+            // Display database name
+            System.out.println(
+                    "Database: " + con.getCatalog());
+
+            System.out.println(
+                    "Database connection and users table check passed.");
+
+        } finally {
+
+            // Release pool after testing
+            DatabaseConnection.shutdown();
         }
     }
 }

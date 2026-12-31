@@ -80,25 +80,29 @@
 
 
     <!-- =====================================
-         SESSION SECURITY CONFIGURATION
-         ===================================== -->
+     SESSION SECURITY CONFIGURATION
+     ===================================== -->
 
     <session-config>
 
+        <!-- Automatic logout after 15 minutes -->
         <session-timeout>15</session-timeout>
 
         <cookie-config>
 
+            <!-- Session cookie name -->
             <name>JSESSIONID</name>
 
+            <!-- Prevent JavaScript cookie access -->
             <http-only>true</http-only>
 
-            <!-- Local HTTP development only -->
+            <!-- Secure default, configured at startup -->
+            <secure>true</secure>
 
-            <secure>false</secure>
-
+            <!-- Browser session cookie -->
             <max-age>-1</max-age>
 
+            <!-- Additional cross-site request protection -->
             <attribute>
 
                 <attribute-name>SameSite</attribute-name>
@@ -109,6 +113,7 @@
 
         </cookie-config>
 
+        <!-- Prevent session IDs in URLs -->
         <tracking-mode>COOKIE</tracking-mode>
 
     </session-config>
