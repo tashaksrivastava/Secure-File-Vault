@@ -59,6 +59,34 @@ flowchart TD
     H --> I[(MySQL database)]
 ```
 
+
+## Application Showcase
+
+> Your files. Your privacy. Our responsibility.
+
+### Home Page
+
+![CipherVault Home Page](docs/screenshots/home.webp)
+
+### Authentication
+
+| Login | Registration |
+| :---: | :---: |
+| ![Login](docs/screenshots/login.webp) | ![Registration](docs/screenshots/register.webp) |
+
+### Personal Vault Dashboard
+
+![CipherVault Dashboard](docs/screenshots/dashboard.webp)
+
+### File Upload
+
+![CipherVault File Upload](docs/screenshots/upload.webp)
+
+### File Management
+
+![CipherVault File Management](docs/screenshots/file-management.webp)
+
+
 ## Technology stack
 
 | Component | Technology |
