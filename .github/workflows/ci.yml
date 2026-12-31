@@ -63,12 +63,15 @@ jobs:
           restore-keys: |
             nvd-${{ runner.os }}-
 
+      
       - name: OWASP Dependency Check
         env:
           NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
         run: |
-          mvn -B org.owasp:dependency-check-maven:check \
+          mvn -B org.owasp:dependency-check-maven:13.1.0:check \
             -DnvdApiKeyEnvironmentVariable=NVD_API_KEY \
+            -DnvdApiDelay=6000 \
+            -DnvdMaxRetryCount=10 \
             -DfailBuildOnCVSS=7
 
       - name: Upload security report
